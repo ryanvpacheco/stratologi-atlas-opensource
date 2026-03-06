@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "lastUpdate": "2025-11-25T17:42:00-03:00",
+  "totalCountries": 196,
+  "totalStates": 0,
+  "totalCities": 0,
+  "sources": {
+    "primary": "GeoNames API",
+    "secondary": "Official Government APIs",
+    "fallback": "Manual Data"
+  },
+  "countries": {}
+}

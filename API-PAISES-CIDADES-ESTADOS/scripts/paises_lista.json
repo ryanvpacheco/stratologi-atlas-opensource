@@ -1,0 +1,1374 @@
+[
+  {
+    "numero": 1,
+    "nome_pt": "Afeganistão",
+    "nome_en": "Afghanistan",
+    "iso2": "AF",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 2,
+    "nome_pt": "África do Sul",
+    "nome_en": "South Africa",
+    "iso2": "ZA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 3,
+    "nome_pt": "Albânia",
+    "nome_en": "Albania",
+    "iso2": "AL",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 4,
+    "nome_pt": "Alemanha",
+    "nome_en": "Germany",
+    "iso2": "DE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 5,
+    "nome_pt": "Andorra",
+    "nome_en": "Andorra",
+    "iso2": "AD",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 6,
+    "nome_pt": "Angola",
+    "nome_en": "Angola",
+    "iso2": "AO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 7,
+    "nome_pt": "Antígua e Barbuda",
+    "nome_en": "Antigua and Barbuda",
+    "iso2": "AG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 8,
+    "nome_pt": "Arábia Saudita",
+    "nome_en": "Saudi Arabia",
+    "iso2": "SA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 9,
+    "nome_pt": "Argélia",
+    "nome_en": "Algeria",
+    "iso2": "DZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 10,
+    "nome_pt": "Argentina",
+    "nome_en": "Argentina",
+    "iso2": "AR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 11,
+    "nome_pt": "Armênia",
+    "nome_en": "Armenia",
+    "iso2": "AM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 12,
+    "nome_pt": "Austrália",
+    "nome_en": "Australia",
+    "iso2": "AU",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 13,
+    "nome_pt": "Áustria",
+    "nome_en": "Austria",
+    "iso2": "AT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 14,
+    "nome_pt": "Azerbaijão",
+    "nome_en": "Azerbaijan",
+    "iso2": "AZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 15,
+    "nome_pt": "Bahamas",
+    "nome_en": "Bahamas",
+    "iso2": "BS",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 16,
+    "nome_pt": "Bangladesh",
+    "nome_en": "Bangladesh",
+    "iso2": "BD",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 17,
+    "nome_pt": "Barbados",
+    "nome_en": "Barbados",
+    "iso2": "BB",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 18,
+    "nome_pt": "Barém",
+    "nome_en": "Bahrain",
+    "iso2": "BH",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 19,
+    "nome_pt": "Bielorrússia",
+    "nome_en": "Belarus",
+    "iso2": "BY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 20,
+    "nome_pt": "Bélgica",
+    "nome_en": "Belgium",
+    "iso2": "BE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 21,
+    "nome_pt": "Belize",
+    "nome_en": "Belize",
+    "iso2": "BZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 22,
+    "nome_pt": "Benim",
+    "nome_en": "Benin",
+    "iso2": "BJ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 23,
+    "nome_pt": "Birmânia(Mianmar)",
+    "nome_en": "Myanmar",
+    "iso2": "MM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 24,
+    "nome_pt": "Bolívia",
+    "nome_en": "Bolivia",
+    "iso2": "BO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 25,
+    "nome_pt": "Bósnia e Herzegovina",
+    "nome_en": "Bosnia and Herzegovina",
+    "iso2": "BA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 26,
+    "nome_pt": "Botsuana",
+    "nome_en": "Botswana",
+    "iso2": "BW",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 27,
+    "nome_pt": "Brasil",
+    "nome_en": "Brazil",
+    "iso2": "BR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 28,
+    "nome_pt": "Brunei",
+    "nome_en": "Brunei",
+    "iso2": "BN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 29,
+    "nome_pt": "Bulgária",
+    "nome_en": "Bulgaria",
+    "iso2": "BG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 30,
+    "nome_pt": "Burquina Faso",
+    "nome_en": "Burkina Faso",
+    "iso2": "BF",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 31,
+    "nome_pt": "Burundi",
+    "nome_en": "Burundi",
+    "iso2": "BI",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 32,
+    "nome_pt": "Butão",
+    "nome_en": "Bhutan",
+    "iso2": "BT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 33,
+    "nome_pt": "Cabo Verde",
+    "nome_en": "Cape Verde",
+    "iso2": "CV",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 34,
+    "nome_pt": "Camboja",
+    "nome_en": "Cambodia",
+    "iso2": "KH",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 35,
+    "nome_pt": "Camarões",
+    "nome_en": "Cameroon",
+    "iso2": "CM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 36,
+    "nome_pt": "Canadá",
+    "nome_en": "Canada",
+    "iso2": "CA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 37,
+    "nome_pt": "Catar",
+    "nome_en": "Qatar",
+    "iso2": "QA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 38,
+    "nome_pt": "Cazaquistão",
+    "nome_en": "Kazakhstan",
+    "iso2": "KZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 39,
+    "nome_pt": "Chade",
+    "nome_en": "Chad",
+    "iso2": "TD",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 40,
+    "nome_pt": "Chile",
+    "nome_en": "Chile",
+    "iso2": "CL",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 41,
+    "nome_pt": "China",
+    "nome_en": "China",
+    "iso2": "CN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 42,
+    "nome_pt": "Chipre",
+    "nome_en": "Cyprus",
+    "iso2": "CY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 43,
+    "nome_pt": "Colômbia",
+    "nome_en": "Colombia",
+    "iso2": "CO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 44,
+    "nome_pt": "Comores",
+    "nome_en": "Comoros",
+    "iso2": "KM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 45,
+    "nome_pt": "Congo(República do)",
+    "nome_en": "Republic of the Congo",
+    "iso2": "CG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 46,
+    "nome_pt": "Coreia do Norte",
+    "nome_en": "North Korea",
+    "iso2": "KP",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 47,
+    "nome_pt": "Coreia do Sul",
+    "nome_en": "South Korea",
+    "iso2": "KR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 48,
+    "nome_pt": "Costa do Marfim",
+    "nome_en": "Ivory Coast",
+    "iso2": "CI",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 49,
+    "nome_pt": "Costa Rica",
+    "nome_en": "Costa Rica",
+    "iso2": "CR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 50,
+    "nome_pt": "Croácia",
+    "nome_en": "Croatia",
+    "iso2": "HR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 51,
+    "nome_pt": "Cuba",
+    "nome_en": "Cuba",
+    "iso2": "CU",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 52,
+    "nome_pt": "Dinamarca",
+    "nome_en": "Denmark",
+    "iso2": "DK",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 53,
+    "nome_pt": "Djibuti",
+    "nome_en": "Djibouti",
+    "iso2": "DJ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 54,
+    "nome_pt": "Dominica",
+    "nome_en": "Dominica",
+    "iso2": "DM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 55,
+    "nome_pt": "Egito",
+    "nome_en": "Egypt",
+    "iso2": "EG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 56,
+    "nome_pt": "El Salvador",
+    "nome_en": "El Salvador",
+    "iso2": "SV",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 57,
+    "nome_pt": "Emirados Árabes Unidos",
+    "nome_en": "United Arab Emirates",
+    "iso2": "AE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 58,
+    "nome_pt": "Equador",
+    "nome_en": "Ecuador",
+    "iso2": "EC",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 59,
+    "nome_pt": "Eritreia",
+    "nome_en": "Eritrea",
+    "iso2": "ER",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 60,
+    "nome_pt": "Eslováquia",
+    "nome_en": "Slovakia",
+    "iso2": "SK",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 61,
+    "nome_pt": "Eslovênia",
+    "nome_en": "Slovenia",
+    "iso2": "SI",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 62,
+    "nome_pt": "Espanha",
+    "nome_en": "Spain",
+    "iso2": "ES",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 63,
+    "nome_pt": "Estados Unidos",
+    "nome_en": "United States",
+    "iso2": "US",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 64,
+    "nome_pt": "Estônia",
+    "nome_en": "Estonia",
+    "iso2": "EE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 65,
+    "nome_pt": "Essuatíni(Suazilândia)",
+    "nome_en": "Eswatini",
+    "iso2": "SZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 66,
+    "nome_pt": "Etiópia",
+    "nome_en": "Ethiopia",
+    "iso2": "ET",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 67,
+    "nome_pt": "Fiji",
+    "nome_en": "Fiji",
+    "iso2": "FJ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 68,
+    "nome_pt": "Filipinas",
+    "nome_en": "Philippines",
+    "iso2": "PH",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 69,
+    "nome_pt": "Finlândia",
+    "nome_en": "Finland",
+    "iso2": "FI",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 70,
+    "nome_pt": "França",
+    "nome_en": "France",
+    "iso2": "FR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 71,
+    "nome_pt": "Gabão",
+    "nome_en": "Gabon",
+    "iso2": "GA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 72,
+    "nome_pt": "Gâmbia",
+    "nome_en": "Gambia",
+    "iso2": "GM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 73,
+    "nome_pt": "Gana",
+    "nome_en": "Ghana",
+    "iso2": "GH",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 74,
+    "nome_pt": "Geórgia",
+    "nome_en": "Georgia",
+    "iso2": "GE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 75,
+    "nome_pt": "Granada",
+    "nome_en": "Grenada",
+    "iso2": "GD",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 76,
+    "nome_pt": "Grécia",
+    "nome_en": "Greece",
+    "iso2": "GR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 77,
+    "nome_pt": "Guatemala",
+    "nome_en": "Guatemala",
+    "iso2": "GT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 78,
+    "nome_pt": "Guiana",
+    "nome_en": "Guyana",
+    "iso2": "GY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 79,
+    "nome_pt": "Guiné",
+    "nome_en": "Guinea",
+    "iso2": "GN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 80,
+    "nome_pt": "Guiné - Bissau",
+    "nome_en": "Guinea-Bissau",
+    "iso2": "GW",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 81,
+    "nome_pt": "Guiné Equatorial",
+    "nome_en": "Equatorial Guinea",
+    "iso2": "GQ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 82,
+    "nome_pt": "Haiti",
+    "nome_en": "Haiti",
+    "iso2": "HT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 83,
+    "nome_pt": "Honduras",
+    "nome_en": "Honduras",
+    "iso2": "HN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 84,
+    "nome_pt": "Hungria",
+    "nome_en": "Hungary",
+    "iso2": "HU",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 85,
+    "nome_pt": "Iêmen",
+    "nome_en": "Yemen",
+    "iso2": "YE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 86,
+    "nome_pt": "Ilhas Marshall",
+    "nome_en": "Marshall Islands",
+    "iso2": "MH",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 87,
+    "nome_pt": "Ilhas Salomão",
+    "nome_en": "Solomon Islands",
+    "iso2": "SB",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 88,
+    "nome_pt": "Índia",
+    "nome_en": "India",
+    "iso2": "IN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 89,
+    "nome_pt": "Indonésia",
+    "nome_en": "Indonesia",
+    "iso2": "ID",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 90,
+    "nome_pt": "Irã",
+    "nome_en": "Iran",
+    "iso2": "IR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 91,
+    "nome_pt": "Iraque",
+    "nome_en": "Iraq",
+    "iso2": "IQ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 92,
+    "nome_pt": "Irlanda",
+    "nome_en": "Ireland",
+    "iso2": "IE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 93,
+    "nome_pt": "Islândia",
+    "nome_en": "Iceland",
+    "iso2": "IS",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 94,
+    "nome_pt": "Israel",
+    "nome_en": "Israel",
+    "iso2": "IL",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 95,
+    "nome_pt": "Itália",
+    "nome_en": "Italy",
+    "iso2": "IT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 96,
+    "nome_pt": "Jamaica",
+    "nome_en": "Jamaica",
+    "iso2": "JM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 97,
+    "nome_pt": "Japão",
+    "nome_en": "Japan",
+    "iso2": "JP",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 98,
+    "nome_pt": "Jordânia",
+    "nome_en": "Jordan",
+    "iso2": "JO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 99,
+    "nome_pt": "Jibuti",
+    "nome_en": "Djibouti",
+    "iso2": "DJ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 100,
+    "nome_pt": "Laos",
+    "nome_en": "Laos",
+    "iso2": "LA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 101,
+    "nome_pt": "Lesoto",
+    "nome_en": "Lesotho",
+    "iso2": "LS",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 102,
+    "nome_pt": "Letônia",
+    "nome_en": "Latvia",
+    "iso2": "LV",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 103,
+    "nome_pt": "Líbano",
+    "nome_en": "Lebanon",
+    "iso2": "LB",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 104,
+    "nome_pt": "Libéria",
+    "nome_en": "Liberia",
+    "iso2": "LR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 105,
+    "nome_pt": "Líbia",
+    "nome_en": "Libya",
+    "iso2": "LY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 106,
+    "nome_pt": "Listenstaine",
+    "nome_en": "Liechtenstein",
+    "iso2": "LI",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 107,
+    "nome_pt": "Lituânia",
+    "nome_en": "Lithuania",
+    "iso2": "LT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 108,
+    "nome_pt": "Luxemburgo",
+    "nome_en": "Luxembourg",
+    "iso2": "LU",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 109,
+    "nome_pt": "Macedônia do Norte",
+    "nome_en": "North Macedonia",
+    "iso2": "MK",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 110,
+    "nome_pt": "Madagascar",
+    "nome_en": "Madagascar",
+    "iso2": "MG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 111,
+    "nome_pt": "Malásia",
+    "nome_en": "Malaysia",
+    "iso2": "MY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 112,
+    "nome_pt": "Malauí",
+    "nome_en": "Malawi",
+    "iso2": "MW",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 113,
+    "nome_pt": "Maldivas",
+    "nome_en": "Maldives",
+    "iso2": "MV",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 114,
+    "nome_pt": "Mali",
+    "nome_en": "Mali",
+    "iso2": "ML",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 115,
+    "nome_pt": "Malta",
+    "nome_en": "Malta",
+    "iso2": "MT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 116,
+    "nome_pt": "Marrocos",
+    "nome_en": "Morocco",
+    "iso2": "MA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 117,
+    "nome_pt": "Maurícia",
+    "nome_en": "Mauritius",
+    "iso2": "MU",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 118,
+    "nome_pt": "Mauritânia",
+    "nome_en": "Mauritania",
+    "iso2": "MR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 119,
+    "nome_pt": "México",
+    "nome_en": "Mexico",
+    "iso2": "MX",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 120,
+    "nome_pt": "Micronésia",
+    "nome_en": "Micronesia",
+    "iso2": "FM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 121,
+    "nome_pt": "Moçambique",
+    "nome_en": "Mozambique",
+    "iso2": "MZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 122,
+    "nome_pt": "Moldávia",
+    "nome_en": "Moldova",
+    "iso2": "MD",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 123,
+    "nome_pt": "Mônaco",
+    "nome_en": "Monaco",
+    "iso2": "MC",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 124,
+    "nome_pt": "Mongólia",
+    "nome_en": "Mongolia",
+    "iso2": "MN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 125,
+    "nome_pt": "Montenegro",
+    "nome_en": "Montenegro",
+    "iso2": "ME",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 126,
+    "nome_pt": "Namíbia",
+    "nome_en": "Namibia",
+    "iso2": "NA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 127,
+    "nome_pt": "Nauru",
+    "nome_en": "Nauru",
+    "iso2": "NR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 128,
+    "nome_pt": "Nepal",
+    "nome_en": "Nepal",
+    "iso2": "NP",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 129,
+    "nome_pt": "Nicarágua",
+    "nome_en": "Nicaragua",
+    "iso2": "NI",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 130,
+    "nome_pt": "Níger",
+    "nome_en": "Niger",
+    "iso2": "NE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 131,
+    "nome_pt": "Nigéria",
+    "nome_en": "Nigeria",
+    "iso2": "NG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 132,
+    "nome_pt": "Noruega",
+    "nome_en": "Norway",
+    "iso2": "NO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 133,
+    "nome_pt": "Nova Zelândia",
+    "nome_en": "New Zealand",
+    "iso2": "NZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 134,
+    "nome_pt": "Omã",
+    "nome_en": "Oman",
+    "iso2": "OM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 135,
+    "nome_pt": "Países Baixos",
+    "nome_en": "Netherlands",
+    "iso2": "NL",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 136,
+    "nome_pt": "Paquistão",
+    "nome_en": "Pakistan",
+    "iso2": "PK",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 137,
+    "nome_pt": "Palau",
+    "nome_en": "Palau",
+    "iso2": "PW",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 138,
+    "nome_pt": "Panamá",
+    "nome_en": "Panama",
+    "iso2": "PA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 139,
+    "nome_pt": "Papua - Nova Guiné",
+    "nome_en": "Papua New Guinea",
+    "iso2": "PG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 140,
+    "nome_pt": "Paraguai",
+    "nome_en": "Paraguay",
+    "iso2": "PY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 141,
+    "nome_pt": "Peru",
+    "nome_en": "Peru",
+    "iso2": "PE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 142,
+    "nome_pt": "Polônia",
+    "nome_en": "Poland",
+    "iso2": "PL",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 143,
+    "nome_pt": "Portugal",
+    "nome_en": "Portugal",
+    "iso2": "PT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 144,
+    "nome_pt": "Quênia",
+    "nome_en": "Kenya",
+    "iso2": "KE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 145,
+    "nome_pt": "Quirguistão",
+    "nome_en": "Kyrgyzstan",
+    "iso2": "KG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 146,
+    "nome_pt": "Quiribati",
+    "nome_en": "Kiribati",
+    "iso2": "KI",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 147,
+    "nome_pt": "Reino Unido",
+    "nome_en": "United Kingdom",
+    "iso2": "GB",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 148,
+    "nome_pt": "República Centro - Africana",
+    "nome_en": "Central African Republic",
+    "iso2": "CF",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 149,
+    "nome_pt": "República Democrática do Congo",
+    "nome_en": "Democratic Republic of the Congo",
+    "iso2": "CD",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 150,
+    "nome_pt": "República Dominicana",
+    "nome_en": "Dominican Republic",
+    "iso2": "DO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 151,
+    "nome_pt": "Chéquia(República Tcheca)",
+    "nome_en": "Czech Republic",
+    "iso2": "CZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 152,
+    "nome_pt": "Romênia",
+    "nome_en": "Romania",
+    "iso2": "RO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 153,
+    "nome_pt": "Ruanda",
+    "nome_en": "Rwanda",
+    "iso2": "RW",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 154,
+    "nome_pt": "Rússia",
+    "nome_en": "Russia",
+    "iso2": "RU",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 155,
+    "nome_pt": "Samoa",
+    "nome_en": "Samoa",
+    "iso2": "WS",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 156,
+    "nome_pt": "San Marino",
+    "nome_en": "San Marino",
+    "iso2": "SM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 157,
+    "nome_pt": "Santa Catarina e Neves",
+    "nome_en": "Saint Kitts and Nevis",
+    "iso2": "KN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 158,
+    "nome_pt": "Santa Lúcia",
+    "nome_en": "Saint Lucia",
+    "iso2": "LC",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 159,
+    "nome_pt": "São Tomé e Príncipe",
+    "nome_en": "Sao Tome and Principe",
+    "iso2": "ST",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 160,
+    "nome_pt": "São Vicente e Granadinas",
+    "nome_en": "Saint Vincent and the Grenadines",
+    "iso2": "VC",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 161,
+    "nome_pt": "Senegal",
+    "nome_en": "Senegal",
+    "iso2": "SN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 162,
+    "nome_pt": "Serra Leoa",
+    "nome_en": "Sierra Leone",
+    "iso2": "SL",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 163,
+    "nome_pt": "Sérvia",
+    "nome_en": "Serbia",
+    "iso2": "RS",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 164,
+    "nome_pt": "Seicheles",
+    "nome_en": "Seychelles",
+    "iso2": "SC",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 165,
+    "nome_pt": "Singapura",
+    "nome_en": "Singapore",
+    "iso2": "SG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 166,
+    "nome_pt": "Síria",
+    "nome_en": "Syria",
+    "iso2": "SY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 167,
+    "nome_pt": "Somália",
+    "nome_en": "Somalia",
+    "iso2": "SO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 168,
+    "nome_pt": "Sri Lanka",
+    "nome_en": "Sri Lanka",
+    "iso2": "LK",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 169,
+    "nome_pt": "Sudão",
+    "nome_en": "Sudan",
+    "iso2": "SD",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 170,
+    "nome_pt": "Sudão do Sul",
+    "nome_en": "South Sudan",
+    "iso2": "SS",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 171,
+    "nome_pt": "Suécia",
+    "nome_en": "Sweden",
+    "iso2": "SE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 172,
+    "nome_pt": "Suíça",
+    "nome_en": "Switzerland",
+    "iso2": "CH",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 173,
+    "nome_pt": "Suriname",
+    "nome_en": "Suriname",
+    "iso2": "SR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 174,
+    "nome_pt": "Tailândia",
+    "nome_en": "Thailand",
+    "iso2": "TH",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 175,
+    "nome_pt": "Tajiquistão",
+    "nome_en": "Tajikistan",
+    "iso2": "TJ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 176,
+    "nome_pt": "Tanzânia",
+    "nome_en": "Tanzania",
+    "iso2": "TZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 177,
+    "nome_pt": "Timor - Leste",
+    "nome_en": "Timor-Leste",
+    "iso2": "TL",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 178,
+    "nome_pt": "Togo",
+    "nome_en": "Togo",
+    "iso2": "TG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 179,
+    "nome_pt": "Tonga",
+    "nome_en": "Tonga",
+    "iso2": "TO",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 180,
+    "nome_pt": "Trindade e Tobago",
+    "nome_en": "Trinidad and Tobago",
+    "iso2": "TT",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 181,
+    "nome_pt": "Tunísia",
+    "nome_en": "Tunisia",
+    "iso2": "TN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 182,
+    "nome_pt": "Turcomenistão",
+    "nome_en": "Turkmenistan",
+    "iso2": "TM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 183,
+    "nome_pt": "Turquia",
+    "nome_en": "Turkey",
+    "iso2": "TR",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 184,
+    "nome_pt": "Tuvalu",
+    "nome_en": "Tuvalu",
+    "iso2": "TV",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 185,
+    "nome_pt": "Ucrânia",
+    "nome_en": "Ukraine",
+    "iso2": "UA",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 186,
+    "nome_pt": "Uganda",
+    "nome_en": "Uganda",
+    "iso2": "UG",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 187,
+    "nome_pt": "Uruguai",
+    "nome_en": "Uruguay",
+    "iso2": "UY",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 188,
+    "nome_pt": "Uzbequistão",
+    "nome_en": "Uzbekistan",
+    "iso2": "UZ",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 189,
+    "nome_pt": "Vanuatu",
+    "nome_en": "Vanuatu",
+    "iso2": "VU",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 190,
+    "nome_pt": "Venezuela",
+    "nome_en": "Venezuela",
+    "iso2": "VE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 191,
+    "nome_pt": "Vietnã",
+    "nome_en": "Vietnam",
+    "iso2": "VN",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 192,
+    "nome_pt": "Iêmen",
+    "nome_en": "Yemen",
+    "iso2": "YE",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 193,
+    "nome_pt": "Zâmbia",
+    "nome_en": "Zambia",
+    "iso2": "ZM",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 194,
+    "nome_pt": "Zimbábue",
+    "nome_en": "Zimbabwe",
+    "iso2": "ZW",
+    "status_onu": "Membro"
+  },
+  {
+    "numero": 195,
+    "nome_pt": "Estado da Palestina",
+    "nome_en": "State of Palestine",
+    "iso2": "PS",
+    "status_onu": "Observador da ONU"
+  },
+  {
+    "numero": 196,
+    "nome_pt": "Santa Sé(Vaticano)",
+    "nome_en": "Holy See",
+    "iso2": "VA",
+    "status_onu": "Observador da ONU"
+  }
+]
