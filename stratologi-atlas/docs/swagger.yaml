@@ -1,4 +1,332 @@
 basePath: /
+definitions:
+  models.Cidade:
+    properties:
+      created_at:
+        description: Record creation timestamp (RFC 3339).
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      estado_id:
+        description: Foreign key referencing the parent state.
+        example: 1098
+        type: integer
+      estado_nome:
+        description: State/province name (present when joined with estados).
+        example: São Paulo
+        type: string
+      id:
+        description: Unique numeric identifier of the city.
+        example: 3550308
+        type: integer
+      latitude:
+        description: Geographic latitude in decimal degrees.
+        example: -23.5505
+        type: number
+      longitude:
+        description: Geographic longitude in decimal degrees.
+        example: -46.6333
+        type: number
+      nome:
+        description: City name.
+        example: São Paulo
+        type: string
+      pais_id:
+        description: Foreign key referencing the parent country.
+        example: 32
+        type: integer
+      pais_nome:
+        description: Localised country name (present when joined with paises).
+        example: Brasil
+        type: string
+      populacao:
+        description: City population (may be null if not available).
+        example: 12325232
+        type: integer
+      updated_at:
+        description: Record last-update timestamp (RFC 3339).
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  models.CidadeItemResponse:
+    properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/models.Cidade'
+        description: The city record.
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.CidadeListResponse:
+    properties:
+      data:
+        description: Array of city records.
+        items:
+          $ref: '#/definitions/models.Cidade'
+        type: array
+      pagination:
+        allOf:
+        - $ref: '#/definitions/models.PaginationMeta'
+        description: Pagination metadata.
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.CidadeSearchResponse:
+    properties:
+      count:
+        description: Number of results returned.
+        example: 12
+        type: integer
+      data:
+        description: Array of matching city records.
+        items:
+          $ref: '#/definitions/models.Cidade'
+        type: array
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.ErrorResponse:
+    properties:
+      error:
+        description: Human-readable error description.
+        example: country not found
+        type: string
+      success:
+        description: Always false on error responses.
+        example: false
+        type: boolean
+    type: object
+  models.Estado:
+    properties:
+      codigo:
+        description: State/province abbreviation code (e.g. "SP").
+        example: SP
+        type: string
+      created_at:
+        description: Record creation timestamp (RFC 3339).
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      id:
+        description: Unique numeric identifier of the state.
+        example: 1098
+        type: integer
+      nome:
+        description: State/province name in Portuguese.
+        example: São Paulo
+        type: string
+      nome_en:
+        description: State/province name in English (omitted when not requested).
+        example: São Paulo
+        type: string
+      pais_id:
+        description: Foreign key referencing the parent country.
+        example: 32
+        type: integer
+      pais_nome:
+        description: Localised country name (present when joined with paises).
+        example: Brasil
+        type: string
+      updated_at:
+        description: Record last-update timestamp (RFC 3339).
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  models.EstadoItemResponse:
+    properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/models.Estado'
+        description: The state record.
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.EstadoListByPaisResponse:
+    properties:
+      count:
+        description: Total number of states returned.
+        example: 27
+        type: integer
+      data:
+        description: Array of state records belonging to the country.
+        items:
+          $ref: '#/definitions/models.Estado'
+        type: array
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.EstadoListResponse:
+    properties:
+      data:
+        description: Array of state records.
+        items:
+          $ref: '#/definitions/models.Estado'
+        type: array
+      pagination:
+        allOf:
+        - $ref: '#/definitions/models.PaginationMeta'
+        description: Pagination metadata.
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.EstadoSearchResponse:
+    properties:
+      count:
+        description: Number of results returned.
+        example: 5
+        type: integer
+      data:
+        description: Array of matching state records.
+        items:
+          $ref: '#/definitions/models.Estado'
+        type: array
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.HealthResponse:
+    properties:
+      database:
+        description: '"ok" when the database is reachable, "unreachable" otherwise.'
+        example: ok
+        type: string
+      status:
+        description: '"ok" when all systems are operational, "degraded" otherwise.'
+        example: ok
+        type: string
+      timestamp:
+        description: RFC 3339 timestamp of the health check.
+        example: "2026-03-13T12:00:00Z"
+        type: string
+    type: object
+  models.PaginationMeta:
+    properties:
+      limit:
+        description: Number of items per page.
+        example: 20
+        type: integer
+      page:
+        description: Current page number (1-based).
+        example: 1
+        type: integer
+      total:
+        description: Total number of items across all pages.
+        example: 195
+        type: integer
+      total_pages:
+        description: Total number of pages.
+        example: 10
+        type: integer
+    type: object
+  models.PaisItemResponse:
+    properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/models.PaisResponse'
+        description: The country record.
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.PaisListResponse:
+    properties:
+      data:
+        description: Array of country records.
+        items:
+          $ref: '#/definitions/models.PaisResponse'
+        type: array
+      pagination:
+        allOf:
+        - $ref: '#/definitions/models.PaginationMeta'
+        description: Pagination metadata.
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
+  models.PaisResponse:
+    properties:
+      capital:
+        description: Capital city name.
+        example: Brasília
+        type: string
+      codigo_iso2:
+        description: ISO 3166-1 alpha-2 code.
+        example: BR
+        type: string
+      codigo_iso3:
+        description: ISO 3166-1 alpha-3 code.
+        example: BRA
+        type: string
+      codigo_telefone:
+        description: International dialling prefix (without leading +).
+        example: "55"
+        type: string
+      continente:
+        description: Continent name.
+        example: América do Sul
+        type: string
+      created_at:
+        description: Record creation timestamp (RFC 3339).
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      id:
+        description: Unique numeric identifier of the country.
+        example: 32
+        type: integer
+      idioma:
+        description: Primary official language.
+        example: Português
+        type: string
+      moeda:
+        description: Primary currency code (ISO 4217).
+        example: BRL
+        type: string
+      nome:
+        description: Localised country name (pt or en depending on the lang parameter).
+        example: Brasil
+        type: string
+      nome_en:
+        description: Country name in English.
+        example: Brazil
+        type: string
+      nome_pt:
+        description: Country name in Portuguese.
+        example: Brasil
+        type: string
+      updated_at:
+        description: Record last-update timestamp (RFC 3339).
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  models.PaisSearchResponse:
+    properties:
+      count:
+        description: Number of results returned.
+        example: 3
+        type: integer
+      data:
+        description: Array of matching country records.
+        items:
+          $ref: '#/definitions/models.PaisResponse'
+        type: array
+      success:
+        description: Always true on success.
+        example: true
+        type: boolean
+    type: object
 host: localhost:8080
 info:
   contact:
@@ -37,18 +365,15 @@ paths:
         "200":
           description: Search results
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.CidadeSearchResponse'
         "400":
           description: Missing or empty 'nome' parameter
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: Search cities by name
       tags:
       - Buscar
@@ -76,18 +401,15 @@ paths:
         "200":
           description: Search results
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.EstadoSearchResponse'
         "400":
           description: Missing or empty 'nome' parameter
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: Search states by name
       tags:
       - Buscar
@@ -116,18 +438,15 @@ paths:
         "200":
           description: Search results
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.PaisSearchResponse'
         "400":
           description: Missing or empty 'nome' parameter
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: Search countries by name
       tags:
       - Buscar
@@ -161,18 +480,15 @@ paths:
         "200":
           description: Paginated list of cities
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.CidadeListResponse'
         "400":
           description: Invalid pagination parameters
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: List cities
       tags:
       - Cidades
@@ -200,23 +516,19 @@ paths:
         "200":
           description: City record
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.CidadeItemResponse'
         "400":
           description: Invalid ID
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "404":
           description: City not found
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: Get city by ID
       tags:
       - Cidades
@@ -250,18 +562,15 @@ paths:
         "200":
           description: Paginated list of states
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.EstadoListResponse'
         "400":
           description: Invalid pagination parameters
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: List states
       tags:
       - Estados
@@ -289,23 +598,19 @@ paths:
         "200":
           description: State record
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.EstadoItemResponse'
         "400":
           description: Invalid ID
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "404":
           description: State not found
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: Get state by ID
       tags:
       - Estados
@@ -344,23 +649,19 @@ paths:
         "200":
           description: Paginated list of cities for the state
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.CidadeListResponse'
         "400":
           description: Invalid state ID or pagination parameters
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "404":
           description: State not found
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: List cities by state
       tags:
       - Cidades
@@ -374,13 +675,11 @@ paths:
         "200":
           description: API and database are healthy
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.HealthResponse'
         "503":
           description: Database is unreachable
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.HealthResponse'
       summary: Health check
       tags:
       - Health
@@ -414,18 +713,15 @@ paths:
         "200":
           description: Paginated list of countries
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.PaisListResponse'
         "400":
           description: Invalid pagination parameters
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: List countries
       tags:
       - Países
@@ -453,23 +749,19 @@ paths:
         "200":
           description: Country record
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.PaisItemResponse'
         "400":
           description: Invalid ID
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "404":
           description: Country not found
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: Get country by ID
       tags:
       - Países
@@ -508,23 +800,19 @@ paths:
         "200":
           description: Paginated list of cities for the country
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.CidadeListResponse'
         "400":
           description: Invalid country ID or pagination parameters
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "404":
           description: Country not found
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: List cities by country
       tags:
       - Cidades
@@ -545,23 +833,19 @@ paths:
         "200":
           description: List of states for the country
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.EstadoListByPaisResponse'
         "400":
           description: Invalid country ID
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "404":
           description: Country not found
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
         "500":
           description: Internal server error
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/models.ErrorResponse'
       summary: List states by country
       tags:
       - Estados

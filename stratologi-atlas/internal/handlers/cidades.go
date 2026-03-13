@@ -39,9 +39,9 @@ func NewCidadeHandler(
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
 //	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
 //	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Paginated list of cities"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid pagination parameters"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.CidadeListResponse	"Paginated list of cities"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid pagination parameters"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/cidades [get]
 func (h *CidadeHandler) List(c *gin.Context) {
 	page, limit, offset, ok := parsePagination(c)
@@ -68,10 +68,10 @@ func (h *CidadeHandler) List(c *gin.Context) {
 //	@Produce		json
 //	@Param			id		path		int		true	"City ID"
 //	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"City record"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid ID"
-//	@Failure		404		{object}	map[string]interface{}	"City not found"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.CidadeItemResponse	"City record"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid ID"
+//	@Failure		404		{object}	models.ErrorResponse		"City not found"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/cidades/{id} [get]
 func (h *CidadeHandler) GetByID(c *gin.Context) {
 	id, ok := parseID(c)
@@ -104,10 +104,10 @@ func (h *CidadeHandler) GetByID(c *gin.Context) {
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
 //	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
 //	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Paginated list of cities for the country"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid country ID or pagination parameters"
-//	@Failure		404		{object}	map[string]interface{}	"Country not found"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.CidadeListResponse	"Paginated list of cities for the country"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid country ID or pagination parameters"
+//	@Failure		404		{object}	models.ErrorResponse		"Country not found"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/paises/{id}/cidades [get]
 func (h *CidadeHandler) ListByPais(c *gin.Context) {
 	paisID, ok := parseID(c)
@@ -151,10 +151,10 @@ func (h *CidadeHandler) ListByPais(c *gin.Context) {
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
 //	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
 //	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Paginated list of cities for the state"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid state ID or pagination parameters"
-//	@Failure		404		{object}	map[string]interface{}	"State not found"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.CidadeListResponse	"Paginated list of cities for the state"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid state ID or pagination parameters"
+//	@Failure		404		{object}	models.ErrorResponse		"State not found"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/estados/{id}/cidades [get]
 func (h *CidadeHandler) ListByEstado(c *gin.Context) {
 	estadoID, ok := parseID(c)

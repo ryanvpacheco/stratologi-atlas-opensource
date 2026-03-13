@@ -56,22 +56,19 @@ const docTemplate = `{
                     "200": {
                         "description": "Search results",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.CidadeSearchResponse"
                         }
                     },
                     "400": {
                         "description": "Missing or empty 'nome' parameter",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -111,22 +108,19 @@ const docTemplate = `{
                     "200": {
                         "description": "Search results",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.EstadoSearchResponse"
                         }
                     },
                     "400": {
                         "description": "Missing or empty 'nome' parameter",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -166,22 +160,19 @@ const docTemplate = `{
                     "200": {
                         "description": "Search results",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.PaisSearchResponse"
                         }
                     },
                     "400": {
                         "description": "Missing or empty 'nome' parameter",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -229,22 +220,19 @@ const docTemplate = `{
                     "200": {
                         "description": "Paginated list of cities",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.CidadeListResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid pagination parameters",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -284,29 +272,25 @@ const docTemplate = `{
                     "200": {
                         "description": "City record",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.CidadeItemResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid ID",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "City not found",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -354,22 +338,19 @@ const docTemplate = `{
                     "200": {
                         "description": "Paginated list of states",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.EstadoListResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid pagination parameters",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -409,29 +390,25 @@ const docTemplate = `{
                     "200": {
                         "description": "State record",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.EstadoItemResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid ID",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "State not found",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -486,29 +463,25 @@ const docTemplate = `{
                     "200": {
                         "description": "Paginated list of cities for the state",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.CidadeListResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid state ID or pagination parameters",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "State not found",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -528,15 +501,13 @@ const docTemplate = `{
                     "200": {
                         "description": "API and database are healthy",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.HealthResponse"
                         }
                     },
                     "503": {
                         "description": "Database is unreachable",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.HealthResponse"
                         }
                     }
                 }
@@ -584,22 +555,19 @@ const docTemplate = `{
                     "200": {
                         "description": "Paginated list of countries",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.PaisListResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid pagination parameters",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -639,29 +607,25 @@ const docTemplate = `{
                     "200": {
                         "description": "Country record",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.PaisItemResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid ID",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Country not found",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -716,29 +680,25 @@ const docTemplate = `{
                     "200": {
                         "description": "Paginated list of cities for the country",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.CidadeListResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid country ID or pagination parameters",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Country not found",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
                 }
@@ -767,31 +727,481 @@ const docTemplate = `{
                     "200": {
                         "description": "List of states for the country",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.EstadoListByPaisResponse"
                         }
                     },
                     "400": {
                         "description": "Invalid country ID",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "404": {
                         "description": "Country not found",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     },
                     "500": {
                         "description": "Internal server error",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "$ref": "#/definitions/models.ErrorResponse"
                         }
                     }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.Cidade": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "description": "Record creation timestamp (RFC 3339).",
+                    "type": "string",
+                    "example": "2024-01-01T00:00:00Z"
+                },
+                "estado_id": {
+                    "description": "Foreign key referencing the parent state.",
+                    "type": "integer",
+                    "example": 1098
+                },
+                "estado_nome": {
+                    "description": "State/province name (present when joined with estados).",
+                    "type": "string",
+                    "example": "São Paulo"
+                },
+                "id": {
+                    "description": "Unique numeric identifier of the city.",
+                    "type": "integer",
+                    "example": 3550308
+                },
+                "latitude": {
+                    "description": "Geographic latitude in decimal degrees.",
+                    "type": "number",
+                    "example": -23.5505
+                },
+                "longitude": {
+                    "description": "Geographic longitude in decimal degrees.",
+                    "type": "number",
+                    "example": -46.6333
+                },
+                "nome": {
+                    "description": "City name.",
+                    "type": "string",
+                    "example": "São Paulo"
+                },
+                "pais_id": {
+                    "description": "Foreign key referencing the parent country.",
+                    "type": "integer",
+                    "example": 32
+                },
+                "pais_nome": {
+                    "description": "Localised country name (present when joined with paises).",
+                    "type": "string",
+                    "example": "Brasil"
+                },
+                "populacao": {
+                    "description": "City population (may be null if not available).",
+                    "type": "integer",
+                    "example": 12325232
+                },
+                "updated_at": {
+                    "description": "Record last-update timestamp (RFC 3339).",
+                    "type": "string",
+                    "example": "2024-01-01T00:00:00Z"
+                }
+            }
+        },
+        "models.CidadeItemResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "description": "The city record.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.Cidade"
+                        }
+                    ]
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.CidadeListResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "description": "Array of city records.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Cidade"
+                    }
+                },
+                "pagination": {
+                    "description": "Pagination metadata.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.PaginationMeta"
+                        }
+                    ]
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.CidadeSearchResponse": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "description": "Number of results returned.",
+                    "type": "integer",
+                    "example": 12
+                },
+                "data": {
+                    "description": "Array of matching city records.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Cidade"
+                    }
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "description": "Human-readable error description.",
+                    "type": "string",
+                    "example": "country not found"
+                },
+                "success": {
+                    "description": "Always false on error responses.",
+                    "type": "boolean",
+                    "example": false
+                }
+            }
+        },
+        "models.Estado": {
+            "type": "object",
+            "properties": {
+                "codigo": {
+                    "description": "State/province abbreviation code (e.g. \"SP\").",
+                    "type": "string",
+                    "example": "SP"
+                },
+                "created_at": {
+                    "description": "Record creation timestamp (RFC 3339).",
+                    "type": "string",
+                    "example": "2024-01-01T00:00:00Z"
+                },
+                "id": {
+                    "description": "Unique numeric identifier of the state.",
+                    "type": "integer",
+                    "example": 1098
+                },
+                "nome": {
+                    "description": "State/province name in Portuguese.",
+                    "type": "string",
+                    "example": "São Paulo"
+                },
+                "nome_en": {
+                    "description": "State/province name in English (omitted when not requested).",
+                    "type": "string",
+                    "example": "São Paulo"
+                },
+                "pais_id": {
+                    "description": "Foreign key referencing the parent country.",
+                    "type": "integer",
+                    "example": 32
+                },
+                "pais_nome": {
+                    "description": "Localised country name (present when joined with paises).",
+                    "type": "string",
+                    "example": "Brasil"
+                },
+                "updated_at": {
+                    "description": "Record last-update timestamp (RFC 3339).",
+                    "type": "string",
+                    "example": "2024-01-01T00:00:00Z"
+                }
+            }
+        },
+        "models.EstadoItemResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "description": "The state record.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.Estado"
+                        }
+                    ]
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.EstadoListByPaisResponse": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "description": "Total number of states returned.",
+                    "type": "integer",
+                    "example": 27
+                },
+                "data": {
+                    "description": "Array of state records belonging to the country.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Estado"
+                    }
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.EstadoListResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "description": "Array of state records.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Estado"
+                    }
+                },
+                "pagination": {
+                    "description": "Pagination metadata.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.PaginationMeta"
+                        }
+                    ]
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.EstadoSearchResponse": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "description": "Number of results returned.",
+                    "type": "integer",
+                    "example": 5
+                },
+                "data": {
+                    "description": "Array of matching state records.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Estado"
+                    }
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.HealthResponse": {
+            "type": "object",
+            "properties": {
+                "database": {
+                    "description": "\"ok\" when the database is reachable, \"unreachable\" otherwise.",
+                    "type": "string",
+                    "example": "ok"
+                },
+                "status": {
+                    "description": "\"ok\" when all systems are operational, \"degraded\" otherwise.",
+                    "type": "string",
+                    "example": "ok"
+                },
+                "timestamp": {
+                    "description": "RFC 3339 timestamp of the health check.",
+                    "type": "string",
+                    "example": "2026-03-13T12:00:00Z"
+                }
+            }
+        },
+        "models.PaginationMeta": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "description": "Number of items per page.",
+                    "type": "integer",
+                    "example": 20
+                },
+                "page": {
+                    "description": "Current page number (1-based).",
+                    "type": "integer",
+                    "example": 1
+                },
+                "total": {
+                    "description": "Total number of items across all pages.",
+                    "type": "integer",
+                    "example": 195
+                },
+                "total_pages": {
+                    "description": "Total number of pages.",
+                    "type": "integer",
+                    "example": 10
+                }
+            }
+        },
+        "models.PaisItemResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "description": "The country record.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.PaisResponse"
+                        }
+                    ]
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.PaisListResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "description": "Array of country records.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PaisResponse"
+                    }
+                },
+                "pagination": {
+                    "description": "Pagination metadata.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.PaginationMeta"
+                        }
+                    ]
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "models.PaisResponse": {
+            "type": "object",
+            "properties": {
+                "capital": {
+                    "description": "Capital city name.",
+                    "type": "string",
+                    "example": "Brasília"
+                },
+                "codigo_iso2": {
+                    "description": "ISO 3166-1 alpha-2 code.",
+                    "type": "string",
+                    "example": "BR"
+                },
+                "codigo_iso3": {
+                    "description": "ISO 3166-1 alpha-3 code.",
+                    "type": "string",
+                    "example": "BRA"
+                },
+                "codigo_telefone": {
+                    "description": "International dialling prefix (without leading +).",
+                    "type": "string",
+                    "example": "55"
+                },
+                "continente": {
+                    "description": "Continent name.",
+                    "type": "string",
+                    "example": "América do Sul"
+                },
+                "created_at": {
+                    "description": "Record creation timestamp (RFC 3339).",
+                    "type": "string",
+                    "example": "2024-01-01T00:00:00Z"
+                },
+                "id": {
+                    "description": "Unique numeric identifier of the country.",
+                    "type": "integer",
+                    "example": 32
+                },
+                "idioma": {
+                    "description": "Primary official language.",
+                    "type": "string",
+                    "example": "Português"
+                },
+                "moeda": {
+                    "description": "Primary currency code (ISO 4217).",
+                    "type": "string",
+                    "example": "BRL"
+                },
+                "nome": {
+                    "description": "Localised country name (pt or en depending on the lang parameter).",
+                    "type": "string",
+                    "example": "Brasil"
+                },
+                "nome_en": {
+                    "description": "Country name in English.",
+                    "type": "string",
+                    "example": "Brazil"
+                },
+                "nome_pt": {
+                    "description": "Country name in Portuguese.",
+                    "type": "string",
+                    "example": "Brasil"
+                },
+                "updated_at": {
+                    "description": "Record last-update timestamp (RFC 3339).",
+                    "type": "string",
+                    "example": "2024-01-01T00:00:00Z"
+                }
+            }
+        },
+        "models.PaisSearchResponse": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "description": "Number of results returned.",
+                    "type": "integer",
+                    "example": 3
+                },
+                "data": {
+                    "description": "Array of matching country records.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PaisResponse"
+                    }
+                },
+                "success": {
+                    "description": "Always true on success.",
+                    "type": "boolean",
+                    "example": true
                 }
             }
         }

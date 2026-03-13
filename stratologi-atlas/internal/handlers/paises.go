@@ -28,9 +28,9 @@ func NewPaisHandler(repo *repository.PaisRepository) *PaisHandler {
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
 //	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
 //	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Paginated list of countries"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid pagination parameters"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.PaisListResponse		"Paginated list of countries"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid pagination parameters"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/paises [get]
 func (h *PaisHandler) List(c *gin.Context) {
 	page, limit, offset, ok := parsePagination(c)
@@ -63,10 +63,10 @@ func (h *PaisHandler) List(c *gin.Context) {
 //	@Produce		json
 //	@Param			id		path		int		true	"Country ID"
 //	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Country record"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid ID"
-//	@Failure		404		{object}	map[string]interface{}	"Country not found"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.PaisItemResponse		"Country record"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid ID"
+//	@Failure		404		{object}	models.ErrorResponse		"Country not found"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/paises/{id} [get]
 func (h *PaisHandler) GetByID(c *gin.Context) {
 	id, ok := parseID(c)

@@ -30,9 +30,9 @@ func NewEstadoHandler(estadoRepo *repository.EstadoRepository, paisRepo *reposit
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
 //	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
 //	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Paginated list of states"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid pagination parameters"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.EstadoListResponse	"Paginated list of states"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid pagination parameters"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/estados [get]
 func (h *EstadoHandler) List(c *gin.Context) {
 	page, limit, offset, ok := parsePagination(c)
@@ -59,10 +59,10 @@ func (h *EstadoHandler) List(c *gin.Context) {
 //	@Produce		json
 //	@Param			id		path		int		true	"State ID"
 //	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"State record"
-//	@Failure		400		{object}	map[string]interface{}	"Invalid ID"
-//	@Failure		404		{object}	map[string]interface{}	"State not found"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.EstadoItemResponse	"State record"
+//	@Failure		400		{object}	models.ErrorResponse		"Invalid ID"
+//	@Failure		404		{object}	models.ErrorResponse		"State not found"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/estados/{id} [get]
 func (h *EstadoHandler) GetByID(c *gin.Context) {
 	id, ok := parseID(c)
@@ -92,10 +92,10 @@ func (h *EstadoHandler) GetByID(c *gin.Context) {
 //	@Tags			Estados
 //	@Produce		json
 //	@Param			id	path		int	true	"Country ID"
-//	@Success		200	{object}	map[string]interface{}	"List of states for the country"
-//	@Failure		400	{object}	map[string]interface{}	"Invalid country ID"
-//	@Failure		404	{object}	map[string]interface{}	"Country not found"
-//	@Failure		500	{object}	map[string]interface{}	"Internal server error"
+//	@Success		200	{object}	models.EstadoListByPaisResponse	"List of states for the country"
+//	@Failure		400	{object}	models.ErrorResponse			"Invalid country ID"
+//	@Failure		404	{object}	models.ErrorResponse			"Country not found"
+//	@Failure		500	{object}	models.ErrorResponse			"Internal server error"
 //	@Router			/paises/{id}/estados [get]
 func (h *EstadoHandler) ListByPais(c *gin.Context) {
 	paisID, ok := parseID(c)

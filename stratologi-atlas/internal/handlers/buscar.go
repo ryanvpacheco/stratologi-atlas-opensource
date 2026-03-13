@@ -37,9 +37,9 @@ func NewBuscarHandler(
 //	@Produce		json
 //	@Param			nome	query		string	true	"Name to search for (partial match)"
 //	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Search results"
-//	@Failure		400		{object}	map[string]interface{}	"Missing or empty 'nome' parameter"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.PaisSearchResponse	"Search results"
+//	@Failure		400		{object}	models.ErrorResponse		"Missing or empty 'nome' parameter"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/buscar/pais [get]
 func (h *BuscarHandler) Pais(c *gin.Context) {
 	nome := c.Query("nome")
@@ -73,9 +73,9 @@ func (h *BuscarHandler) Pais(c *gin.Context) {
 //	@Produce		json
 //	@Param			nome	query		string	true	"Name to search for (partial match)"
 //	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Search results"
-//	@Failure		400		{object}	map[string]interface{}	"Missing or empty 'nome' parameter"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.EstadoSearchResponse	"Search results"
+//	@Failure		400		{object}	models.ErrorResponse		"Missing or empty 'nome' parameter"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/buscar/estado [get]
 func (h *BuscarHandler) Estado(c *gin.Context) {
 	nome := c.Query("nome")
@@ -108,9 +108,9 @@ func (h *BuscarHandler) Estado(c *gin.Context) {
 //	@Produce		json
 //	@Param			nome	query		string	true	"Name to search for (partial match)"
 //	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
-//	@Success		200		{object}	map[string]interface{}	"Search results"
-//	@Failure		400		{object}	map[string]interface{}	"Missing or empty 'nome' parameter"
-//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Success		200		{object}	models.CidadeSearchResponse	"Search results"
+//	@Failure		400		{object}	models.ErrorResponse		"Missing or empty 'nome' parameter"
+//	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
 //	@Router			/buscar/cidade [get]
 func (h *BuscarHandler) Cidade(c *gin.Context) {
 	nome := c.Query("nome")
