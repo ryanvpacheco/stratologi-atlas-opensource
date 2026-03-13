@@ -7,13 +7,13 @@ import (
 )
 
 // GitHub Project constants for Stratologi Atlas import tracking.
-// These values are fixed for project #13 owned by ryanvpacheco.
+// Override these via environment variables when running in your own fork.
 const (
 	ghProjectID      = "PVT_kwHOBiHac84BRp0w"
 	ghStatusFieldID  = "PVTSSF_lAHOBiHac84BRp0wzg_azyI"
 	ghDoneOptionID   = "98236657"
 	ghProjectNumber  = "13"
-	ghProjectOwner   = "ryanvpacheco"
+	ghProjectOwner   = "stratologi"
 )
 
 // ProjectItem represents a single item in the GitHub Project board.
