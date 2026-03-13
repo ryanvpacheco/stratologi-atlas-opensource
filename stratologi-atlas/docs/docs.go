@@ -22,170 +22,14 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/buscar/cidade": {
-            "get": {
-                "description": "Performs a case-insensitive partial-match search (ILIKE) on the city name column. The ` + "`" + `nome` + "`" + ` parameter is required.",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Buscar"
-                ],
-                "summary": "Search cities by name",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Name to search for (partial match)",
-                        "name": "nome",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "enum": [
-                            "pt",
-                            "en"
-                        ],
-                        "type": "string",
-                        "default": "pt",
-                        "description": "Response language",
-                        "name": "lang",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Search results",
-                        "schema": {
-                            "$ref": "#/definitions/models.CidadeSearchResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Missing or empty 'nome' parameter",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/buscar/estado": {
-            "get": {
-                "description": "Performs a case-insensitive partial-match search (ILIKE) on the state name column. The ` + "`" + `nome` + "`" + ` parameter is required.",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Buscar"
-                ],
-                "summary": "Search states by name",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Name to search for (partial match)",
-                        "name": "nome",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "enum": [
-                            "pt",
-                            "en"
-                        ],
-                        "type": "string",
-                        "default": "pt",
-                        "description": "Response language",
-                        "name": "lang",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Search results",
-                        "schema": {
-                            "$ref": "#/definitions/models.EstadoSearchResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Missing or empty 'nome' parameter",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/buscar/pais": {
-            "get": {
-                "description": "Performs a case-insensitive partial-match search (ILIKE) across both Portuguese (` + "`" + `nome_pt` + "`" + `) and English (` + "`" + `nome_en` + "`" + `) country name columns. The ` + "`" + `nome` + "`" + ` parameter is required.",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Buscar"
-                ],
-                "summary": "Search countries by name",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Name to search for (partial match)",
-                        "name": "nome",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "enum": [
-                            "pt",
-                            "en"
-                        ],
-                        "type": "string",
-                        "default": "pt",
-                        "description": "Response language",
-                        "name": "lang",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Search results",
-                        "schema": {
-                            "$ref": "#/definitions/models.PaisSearchResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Missing or empty 'nome' parameter",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/cidades": {
+        "/cities": {
             "get": {
                 "description": "Returns a paginated list of all cities, joined with their state and localised country names. Use ` + "`" + `lang=en` + "`" + ` to receive country names in English.",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "Cidades"
+                    "Cities"
                 ],
                 "summary": "List cities",
                 "parameters": [
@@ -238,14 +82,14 @@ const docTemplate = `{
                 }
             }
         },
-        "/cidades/{id}": {
+        "/cities/{id}": {
             "get": {
                 "description": "Returns a single city record identified by its numeric ID, joined with the state and localised country name.",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "Cidades"
+                    "Cities"
                 ],
                 "summary": "Get city by ID",
                 "parameters": [
@@ -296,231 +140,14 @@ const docTemplate = `{
                 }
             }
         },
-        "/estados": {
-            "get": {
-                "description": "Returns a paginated list of all states/provinces, joined with their localised country name. Use ` + "`" + `lang=en` + "`" + ` to receive country names in English.",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Estados"
-                ],
-                "summary": "List states",
-                "parameters": [
-                    {
-                        "minimum": 1,
-                        "type": "integer",
-                        "description": "Page number (default: 1, min: 1)",
-                        "name": "page",
-                        "in": "query"
-                    },
-                    {
-                        "maximum": 100,
-                        "minimum": 1,
-                        "type": "integer",
-                        "description": "Items per page (default: 20, max: 100)",
-                        "name": "limit",
-                        "in": "query"
-                    },
-                    {
-                        "enum": [
-                            "pt",
-                            "en"
-                        ],
-                        "type": "string",
-                        "default": "pt",
-                        "description": "Response language",
-                        "name": "lang",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Paginated list of states",
-                        "schema": {
-                            "$ref": "#/definitions/models.EstadoListResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Invalid pagination parameters",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/estados/{id}": {
-            "get": {
-                "description": "Returns a single state/province record identified by its numeric ID, joined with the localised country name.",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Estados"
-                ],
-                "summary": "Get state by ID",
-                "parameters": [
-                    {
-                        "type": "integer",
-                        "description": "State ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "enum": [
-                            "pt",
-                            "en"
-                        ],
-                        "type": "string",
-                        "default": "pt",
-                        "description": "Response language",
-                        "name": "lang",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "State record",
-                        "schema": {
-                            "$ref": "#/definitions/models.EstadoItemResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Invalid ID",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "404": {
-                        "description": "State not found",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/estados/{id}/cidades": {
-            "get": {
-                "description": "Returns a paginated list of cities that belong to the specified state/province. Returns 404 if the state ID does not exist.",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Cidades"
-                ],
-                "summary": "List cities by state",
-                "parameters": [
-                    {
-                        "type": "integer",
-                        "description": "State ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "minimum": 1,
-                        "type": "integer",
-                        "description": "Page number (default: 1, min: 1)",
-                        "name": "page",
-                        "in": "query"
-                    },
-                    {
-                        "maximum": 100,
-                        "minimum": 1,
-                        "type": "integer",
-                        "description": "Items per page (default: 20, max: 100)",
-                        "name": "limit",
-                        "in": "query"
-                    },
-                    {
-                        "enum": [
-                            "pt",
-                            "en"
-                        ],
-                        "type": "string",
-                        "default": "pt",
-                        "description": "Response language",
-                        "name": "lang",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Paginated list of cities for the state",
-                        "schema": {
-                            "$ref": "#/definitions/models.CidadeListResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Invalid state ID or pagination parameters",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "404": {
-                        "description": "State not found",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "$ref": "#/definitions/models.ErrorResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/health": {
-            "get": {
-                "description": "Returns the operational status of the API and its PostgreSQL database connection. Use this endpoint for liveness and readiness probes.",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Health"
-                ],
-                "summary": "Health check",
-                "responses": {
-                    "200": {
-                        "description": "API and database are healthy",
-                        "schema": {
-                            "$ref": "#/definitions/models.HealthResponse"
-                        }
-                    },
-                    "503": {
-                        "description": "Database is unreachable",
-                        "schema": {
-                            "$ref": "#/definitions/models.HealthResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/paises": {
+        "/countries": {
             "get": {
                 "description": "Returns a paginated list of all countries ordered by Portuguese name. Use ` + "`" + `lang=en` + "`" + ` to receive localised names in English.",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "Países"
+                    "Countries"
                 ],
                 "summary": "List countries",
                 "parameters": [
@@ -573,14 +200,14 @@ const docTemplate = `{
                 }
             }
         },
-        "/paises/{id}": {
+        "/countries/{id}": {
             "get": {
                 "description": "Returns a single country record identified by its numeric ID. Use ` + "`" + `lang=en` + "`" + ` to receive the localised English name in the ` + "`" + `nome` + "`" + ` field.",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "Países"
+                    "Countries"
                 ],
                 "summary": "Get country by ID",
                 "parameters": [
@@ -631,14 +258,14 @@ const docTemplate = `{
                 }
             }
         },
-        "/paises/{id}/cidades": {
+        "/countries/{id}/cities": {
             "get": {
                 "description": "Returns a paginated list of cities that belong to the specified country. Returns 404 if the country ID does not exist.",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "Cidades"
+                    "Cities"
                 ],
                 "summary": "List cities by country",
                 "parameters": [
@@ -704,14 +331,14 @@ const docTemplate = `{
                 }
             }
         },
-        "/paises/{id}/estados": {
+        "/countries/{id}/states": {
             "get": {
                 "description": "Returns all states/provinces that belong to the specified country. Returns 404 if the country ID does not exist. This endpoint returns the full list without pagination.",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
-                    "Estados"
+                    "States"
                 ],
                 "summary": "List states by country",
                 "parameters": [
@@ -738,6 +365,379 @@ const docTemplate = `{
                     },
                     "404": {
                         "description": "Country not found",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "description": "Returns the operational status of the API and its PostgreSQL database connection. Use this endpoint for liveness and readiness probes.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Health"
+                ],
+                "summary": "Health check",
+                "responses": {
+                    "200": {
+                        "description": "API and database are healthy",
+                        "schema": {
+                            "$ref": "#/definitions/models.HealthResponse"
+                        }
+                    },
+                    "503": {
+                        "description": "Database is unreachable",
+                        "schema": {
+                            "$ref": "#/definitions/models.HealthResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/search/city": {
+            "get": {
+                "description": "Performs a case-insensitive partial-match search (ILIKE) on the city name column. The ` + "`" + `name` + "`" + ` parameter is required.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Search"
+                ],
+                "summary": "Search cities by name",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Name to search for (partial match)",
+                        "name": "name",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "enum": [
+                            "pt",
+                            "en"
+                        ],
+                        "type": "string",
+                        "default": "pt",
+                        "description": "Response language",
+                        "name": "lang",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Search results",
+                        "schema": {
+                            "$ref": "#/definitions/models.CidadeSearchResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Missing or empty 'name' parameter",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/search/country": {
+            "get": {
+                "description": "Performs a case-insensitive partial-match search (ILIKE) across both Portuguese (` + "`" + `nome_pt` + "`" + `) and English (` + "`" + `nome_en` + "`" + `) country name columns. The ` + "`" + `name` + "`" + ` parameter is required.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Search"
+                ],
+                "summary": "Search countries by name",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Name to search for (partial match)",
+                        "name": "name",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "enum": [
+                            "pt",
+                            "en"
+                        ],
+                        "type": "string",
+                        "default": "pt",
+                        "description": "Response language",
+                        "name": "lang",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Search results",
+                        "schema": {
+                            "$ref": "#/definitions/models.PaisSearchResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Missing or empty 'name' parameter",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/search/state": {
+            "get": {
+                "description": "Performs a case-insensitive partial-match search (ILIKE) on the state name column. The ` + "`" + `name` + "`" + ` parameter is required.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Search"
+                ],
+                "summary": "Search states by name",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Name to search for (partial match)",
+                        "name": "name",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "enum": [
+                            "pt",
+                            "en"
+                        ],
+                        "type": "string",
+                        "default": "pt",
+                        "description": "Response language",
+                        "name": "lang",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Search results",
+                        "schema": {
+                            "$ref": "#/definitions/models.EstadoSearchResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Missing or empty 'name' parameter",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/states": {
+            "get": {
+                "description": "Returns a paginated list of all states/provinces, joined with their localised country name. Use ` + "`" + `lang=en` + "`" + ` to receive country names in English.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "States"
+                ],
+                "summary": "List states",
+                "parameters": [
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Page number (default: 1, min: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Items per page (default: 20, max: 100)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "enum": [
+                            "pt",
+                            "en"
+                        ],
+                        "type": "string",
+                        "default": "pt",
+                        "description": "Response language",
+                        "name": "lang",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated list of states",
+                        "schema": {
+                            "$ref": "#/definitions/models.EstadoListResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid pagination parameters",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/states/{id}": {
+            "get": {
+                "description": "Returns a single state/province record identified by its numeric ID, joined with the localised country name.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "States"
+                ],
+                "summary": "Get state by ID",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "State ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "enum": [
+                            "pt",
+                            "en"
+                        ],
+                        "type": "string",
+                        "default": "pt",
+                        "description": "Response language",
+                        "name": "lang",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "State record",
+                        "schema": {
+                            "$ref": "#/definitions/models.EstadoItemResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid ID",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "State not found",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/states/{id}/cities": {
+            "get": {
+                "description": "Returns a paginated list of cities that belong to the specified state/province. Returns 404 if the state ID does not exist.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Cities"
+                ],
+                "summary": "List cities by state",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "State ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Page number (default: 1, min: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Items per page (default: 20, max: 100)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "enum": [
+                            "pt",
+                            "en"
+                        ],
+                        "type": "string",
+                        "default": "pt",
+                        "description": "Response language",
+                        "name": "lang",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated list of cities for the state",
+                        "schema": {
+                            "$ref": "#/definitions/models.CidadeListResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid state ID or pagination parameters",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "State not found",
                         "schema": {
                             "$ref": "#/definitions/models.ErrorResponse"
                         }

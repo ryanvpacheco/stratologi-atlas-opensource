@@ -58,25 +58,25 @@ func New(deps Dependencies) *gin.Engine {
 	// ── Root ────────────────────────────────────────────────────────────────
 	r.GET("/", apiInfo)
 
-	// ── Países ──────────────────────────────────────────────────────────────
-	r.GET("/paises", deps.Pais.List)
-	r.GET("/paises/:id", deps.Pais.GetByID)
-	r.GET("/paises/:id/estados", deps.Estado.ListByPais)
-	r.GET("/paises/:id/cidades", deps.Cidade.ListByPais)
+	// ── Countries ───────────────────────────────────────────────────────────
+	r.GET("/countries", deps.Pais.List)
+	r.GET("/countries/:id", deps.Pais.GetByID)
+	r.GET("/countries/:id/states", deps.Estado.ListByPais)
+	r.GET("/countries/:id/cities", deps.Cidade.ListByPais)
 
-	// ── Estados ─────────────────────────────────────────────────────────────
-	r.GET("/estados", deps.Estado.List)
-	r.GET("/estados/:id", deps.Estado.GetByID)
-	r.GET("/estados/:id/cidades", deps.Cidade.ListByEstado)
+	// ── States ──────────────────────────────────────────────────────────────
+	r.GET("/states", deps.Estado.List)
+	r.GET("/states/:id", deps.Estado.GetByID)
+	r.GET("/states/:id/cities", deps.Cidade.ListByEstado)
 
-	// ── Cidades ─────────────────────────────────────────────────────────────
-	r.GET("/cidades", deps.Cidade.List)
-	r.GET("/cidades/:id", deps.Cidade.GetByID)
+	// ── Cities ──────────────────────────────────────────────────────────────
+	r.GET("/cities", deps.Cidade.List)
+	r.GET("/cities/:id", deps.Cidade.GetByID)
 
-	// ── Buscar ──────────────────────────────────────────────────────────────
-	r.GET("/buscar/pais", deps.Buscar.Pais)
-	r.GET("/buscar/estado", deps.Buscar.Estado)
-	r.GET("/buscar/cidade", deps.Buscar.Cidade)
+	// ── Search ──────────────────────────────────────────────────────────────
+	r.GET("/search/country", deps.Buscar.Pais)
+	r.GET("/search/state", deps.Buscar.Estado)
+	r.GET("/search/city", deps.Buscar.Cidade)
 
 	// ── Swagger UI ──────────────────────────────────────────────────────────
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
@@ -92,19 +92,19 @@ func apiInfo(c *gin.Context) {
 		"description": "REST API for geographic data: countries, states, and cities",
 		"version":     "1.0.0",
 		"endpoints": gin.H{
-			"GET /health":                   "API and database health check",
-			"GET /paises":                   "List all countries (paginated) — ?page&limit&lang",
-			"GET /paises/:id":               "Get country by ID — ?lang",
-			"GET /paises/:id/estados":       "List states of a country",
-			"GET /paises/:id/cidades":       "List cities of a country (paginated) — ?page&limit&lang",
-			"GET /estados":                  "List all states (paginated) — ?page&limit&lang",
-			"GET /estados/:id":              "Get state by ID — ?lang",
-			"GET /estados/:id/cidades":      "List cities of a state (paginated) — ?page&limit&lang",
-			"GET /cidades":                  "List all cities (paginated) — ?page&limit&lang",
-			"GET /cidades/:id":              "Get city by ID — ?lang",
-			"GET /buscar/pais?nome=":        "Search country by name (ILIKE) — ?nome&lang",
-			"GET /buscar/estado?nome=":      "Search state by name (ILIKE) — ?nome&lang",
-			"GET /buscar/cidade?nome=":      "Search city by name (ILIKE) — ?nome&lang",
+			"GET /health":                      "API and database health check",
+			"GET /countries":                   "List all countries (paginated) — ?page&limit&lang",
+			"GET /countries/:id":               "Get country by ID — ?lang",
+			"GET /countries/:id/states":        "List states of a country",
+			"GET /countries/:id/cities":        "List cities of a country (paginated) — ?page&limit&lang",
+			"GET /states":                      "List all states (paginated) — ?page&limit&lang",
+			"GET /states/:id":                  "Get state by ID — ?lang",
+			"GET /states/:id/cities":           "List cities of a state (paginated) — ?page&limit&lang",
+			"GET /cities":                      "List all cities (paginated) — ?page&limit&lang",
+			"GET /cities/:id":                  "Get city by ID — ?lang",
+			"GET /search/country?name=":        "Search country by name (ILIKE) — ?name&lang",
+			"GET /search/state?name=":          "Search state by name (ILIKE) — ?name&lang",
+			"GET /search/city?name=":           "Search city by name (ILIKE) — ?name&lang",
 		},
 	})
 }

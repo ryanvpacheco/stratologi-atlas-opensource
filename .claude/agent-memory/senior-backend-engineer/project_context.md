@@ -32,13 +32,15 @@ stratologi-atlas/
   README.md
 ```
 
-**Endpoints implementados:**
+**Endpoints implementados (paths em inglês desde 2026-03-13):**
 - GET / — info da API
 - GET /health — health check com ping ao banco
-- GET /paises, GET /paises/:id, GET /paises/:id/estados, GET /paises/:id/cidades
-- GET /estados, GET /estados/:id, GET /estados/:id/cidades
-- GET /cidades, GET /cidades/:id
-- GET /buscar/pais?nome=, GET /buscar/estado?nome=, GET /buscar/cidade?nome=
+- GET /countries, GET /countries/:id, GET /countries/:id/states, GET /countries/:id/cities
+- GET /states, GET /states/:id, GET /states/:id/cities
+- GET /cities, GET /cities/:id
+- GET /search/country?name=, GET /search/state?name=, GET /search/city?name=
+
+Swagger tags também renomeadas: Countries, States, Cities, Search (antes Países, Estados, Cidades, Buscar).
 
 **Padrões de resposta:**
 - Listas paginadas: `{ success, data, pagination: { page, limit, total, total_pages } }`

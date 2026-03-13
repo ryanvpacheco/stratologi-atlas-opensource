@@ -8,8 +8,8 @@ import (
 	"github.com/stratologi/atlas/internal/repository"
 )
 
-// CidadeHandler holds dependencies for all /cidades endpoints
-// and the nested /paises/:id/cidades and /estados/:id/cidades endpoints.
+// CidadeHandler holds dependencies for all /cities endpoints
+// and the nested /countries/:id/cities and /states/:id/cities endpoints.
 type CidadeHandler struct {
 	cidadeRepo *repository.CidadeRepository
 	paisRepo   *repository.PaisRepository
@@ -29,12 +29,12 @@ func NewCidadeHandler(
 	}
 }
 
-// List handles GET /cidades
+// List handles GET /cities
 // Returns a paginated list of cities joined with estado and country names.
 //
 //	@Summary		List cities
 //	@Description	Returns a paginated list of all cities, joined with their state and localised country names. Use `lang=en` to receive country names in English.
-//	@Tags			Cidades
+//	@Tags			Cities
 //	@Produce		json
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
 //	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
@@ -42,7 +42,7 @@ func NewCidadeHandler(
 //	@Success		200		{object}	models.CidadeListResponse	"Paginated list of cities"
 //	@Failure		400		{object}	models.ErrorResponse		"Invalid pagination parameters"
 //	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
-//	@Router			/cidades [get]
+//	@Router			/cities [get]
 func (h *CidadeHandler) List(c *gin.Context) {
 	page, limit, offset, ok := parsePagination(c)
 	if !ok {
@@ -59,12 +59,12 @@ func (h *CidadeHandler) List(c *gin.Context) {
 	successList(c, cidades, buildPagination(page, limit, total))
 }
 
-// GetByID handles GET /cidades/:id
+// GetByID handles GET /cities/:id
 // Returns a single city joined with its estado and localised country name.
 //
 //	@Summary		Get city by ID
 //	@Description	Returns a single city record identified by its numeric ID, joined with the state and localised country name.
-//	@Tags			Cidades
+//	@Tags			Cities
 //	@Produce		json
 //	@Param			id		path		int		true	"City ID"
 //	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
@@ -72,7 +72,7 @@ func (h *CidadeHandler) List(c *gin.Context) {
 //	@Failure		400		{object}	models.ErrorResponse		"Invalid ID"
 //	@Failure		404		{object}	models.ErrorResponse		"City not found"
 //	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
-//	@Router			/cidades/{id} [get]
+//	@Router			/cities/{id} [get]
 func (h *CidadeHandler) GetByID(c *gin.Context) {
 	id, ok := parseID(c)
 	if !ok {
@@ -93,12 +93,12 @@ func (h *CidadeHandler) GetByID(c *gin.Context) {
 	successItem(c, cidade)
 }
 
-// ListByPais handles GET /paises/:id/cidades
+// ListByPais handles GET /countries/:id/cities
 // Returns a paginated list of cities that belong to the given country.
 //
 //	@Summary		List cities by country
 //	@Description	Returns a paginated list of cities that belong to the specified country. Returns 404 if the country ID does not exist.
-//	@Tags			Cidades
+//	@Tags			Cities
 //	@Produce		json
 //	@Param			id		path		int		true	"Country ID"
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
@@ -108,7 +108,7 @@ func (h *CidadeHandler) GetByID(c *gin.Context) {
 //	@Failure		400		{object}	models.ErrorResponse		"Invalid country ID or pagination parameters"
 //	@Failure		404		{object}	models.ErrorResponse		"Country not found"
 //	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
-//	@Router			/paises/{id}/cidades [get]
+//	@Router			/countries/{id}/cities [get]
 func (h *CidadeHandler) ListByPais(c *gin.Context) {
 	paisID, ok := parseID(c)
 	if !ok {
@@ -140,12 +140,12 @@ func (h *CidadeHandler) ListByPais(c *gin.Context) {
 	successList(c, cidades, buildPagination(page, limit, total))
 }
 
-// ListByEstado handles GET /estados/:id/cidades
+// ListByEstado handles GET /states/:id/cities
 // Returns a paginated list of cities that belong to the given state.
 //
 //	@Summary		List cities by state
 //	@Description	Returns a paginated list of cities that belong to the specified state/province. Returns 404 if the state ID does not exist.
-//	@Tags			Cidades
+//	@Tags			Cities
 //	@Produce		json
 //	@Param			id		path		int		true	"State ID"
 //	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
@@ -155,7 +155,7 @@ func (h *CidadeHandler) ListByPais(c *gin.Context) {
 //	@Failure		400		{object}	models.ErrorResponse		"Invalid state ID or pagination parameters"
 //	@Failure		404		{object}	models.ErrorResponse		"State not found"
 //	@Failure		500		{object}	models.ErrorResponse		"Internal server error"
-//	@Router			/estados/{id}/cidades [get]
+//	@Router			/states/{id}/cities [get]
 func (h *CidadeHandler) ListByEstado(c *gin.Context) {
 	estadoID, ok := parseID(c)
 	if !ok {
