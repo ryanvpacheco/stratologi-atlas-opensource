@@ -3,6 +3,8 @@
 > REST API de dados geográficos mundiais — países, estados e cidades.
 > Construída em Go com Gin e PostgreSQL serverless (Neon).
 
+> Arquitetura detalhada com diagramas e fluxogramas: [ARCHITECTURE.md](stratologi-atlas/ARCHITECTURE.md)
+
 ---
 
 ## Visão geral
