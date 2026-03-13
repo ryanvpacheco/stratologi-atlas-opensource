@@ -5,6 +5,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	ginSwagger "github.com/swaggo/gin-swagger"
+	swaggerFiles "github.com/swaggo/files"
 	"github.com/stratologi/atlas/internal/handlers"
 )
 
@@ -75,6 +77,9 @@ func New(deps Dependencies) *gin.Engine {
 	r.GET("/buscar/pais", deps.Buscar.Pais)
 	r.GET("/buscar/estado", deps.Buscar.Estado)
 	r.GET("/buscar/cidade", deps.Buscar.Cidade)
+
+	// ── Swagger UI ──────────────────────────────────────────────────────────
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	return r
 }

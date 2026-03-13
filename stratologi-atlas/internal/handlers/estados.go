@@ -22,7 +22,18 @@ func NewEstadoHandler(estadoRepo *repository.EstadoRepository, paisRepo *reposit
 
 // List handles GET /estados
 // Returns a paginated list of states joined with their localised country name.
-// Query params: ?page=1&limit=20&lang=pt
+//
+//	@Summary		List states
+//	@Description	Returns a paginated list of all states/provinces, joined with their localised country name. Use `lang=en` to receive country names in English.
+//	@Tags			Estados
+//	@Produce		json
+//	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
+//	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
+//	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
+//	@Success		200		{object}	map[string]interface{}	"Paginated list of states"
+//	@Failure		400		{object}	map[string]interface{}	"Invalid pagination parameters"
+//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Router			/estados [get]
 func (h *EstadoHandler) List(c *gin.Context) {
 	page, limit, offset, ok := parsePagination(c)
 	if !ok {
@@ -41,7 +52,18 @@ func (h *EstadoHandler) List(c *gin.Context) {
 
 // GetByID handles GET /estados/:id
 // Returns a single state joined with its localised country name.
-// Query params: ?lang=pt
+//
+//	@Summary		Get state by ID
+//	@Description	Returns a single state/province record identified by its numeric ID, joined with the localised country name.
+//	@Tags			Estados
+//	@Produce		json
+//	@Param			id		path		int		true	"State ID"
+//	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
+//	@Success		200		{object}	map[string]interface{}	"State record"
+//	@Failure		400		{object}	map[string]interface{}	"Invalid ID"
+//	@Failure		404		{object}	map[string]interface{}	"State not found"
+//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Router			/estados/{id} [get]
 func (h *EstadoHandler) GetByID(c *gin.Context) {
 	id, ok := parseID(c)
 	if !ok {
@@ -64,6 +86,17 @@ func (h *EstadoHandler) GetByID(c *gin.Context) {
 
 // ListByPais handles GET /paises/:id/estados
 // Returns all states that belong to the given country.
+//
+//	@Summary		List states by country
+//	@Description	Returns all states/provinces that belong to the specified country. Returns 404 if the country ID does not exist. This endpoint returns the full list without pagination.
+//	@Tags			Estados
+//	@Produce		json
+//	@Param			id	path		int	true	"Country ID"
+//	@Success		200	{object}	map[string]interface{}	"List of states for the country"
+//	@Failure		400	{object}	map[string]interface{}	"Invalid country ID"
+//	@Failure		404	{object}	map[string]interface{}	"Country not found"
+//	@Failure		500	{object}	map[string]interface{}	"Internal server error"
+//	@Router			/paises/{id}/estados [get]
 func (h *EstadoHandler) ListByPais(c *gin.Context) {
 	paisID, ok := parseID(c)
 	if !ok {

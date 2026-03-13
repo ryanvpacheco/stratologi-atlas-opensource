@@ -31,7 +31,18 @@ func NewCidadeHandler(
 
 // List handles GET /cidades
 // Returns a paginated list of cities joined with estado and country names.
-// Query params: ?page=1&limit=20&lang=pt
+//
+//	@Summary		List cities
+//	@Description	Returns a paginated list of all cities, joined with their state and localised country names. Use `lang=en` to receive country names in English.
+//	@Tags			Cidades
+//	@Produce		json
+//	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
+//	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
+//	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
+//	@Success		200		{object}	map[string]interface{}	"Paginated list of cities"
+//	@Failure		400		{object}	map[string]interface{}	"Invalid pagination parameters"
+//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Router			/cidades [get]
 func (h *CidadeHandler) List(c *gin.Context) {
 	page, limit, offset, ok := parsePagination(c)
 	if !ok {
@@ -50,7 +61,18 @@ func (h *CidadeHandler) List(c *gin.Context) {
 
 // GetByID handles GET /cidades/:id
 // Returns a single city joined with its estado and localised country name.
-// Query params: ?lang=pt
+//
+//	@Summary		Get city by ID
+//	@Description	Returns a single city record identified by its numeric ID, joined with the state and localised country name.
+//	@Tags			Cidades
+//	@Produce		json
+//	@Param			id		path		int		true	"City ID"
+//	@Param			lang	query		string	false	"Response language"	Enums(pt, en)	default(pt)
+//	@Success		200		{object}	map[string]interface{}	"City record"
+//	@Failure		400		{object}	map[string]interface{}	"Invalid ID"
+//	@Failure		404		{object}	map[string]interface{}	"City not found"
+//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Router			/cidades/{id} [get]
 func (h *CidadeHandler) GetByID(c *gin.Context) {
 	id, ok := parseID(c)
 	if !ok {
@@ -73,7 +95,20 @@ func (h *CidadeHandler) GetByID(c *gin.Context) {
 
 // ListByPais handles GET /paises/:id/cidades
 // Returns a paginated list of cities that belong to the given country.
-// Query params: ?page=1&limit=20&lang=pt
+//
+//	@Summary		List cities by country
+//	@Description	Returns a paginated list of cities that belong to the specified country. Returns 404 if the country ID does not exist.
+//	@Tags			Cidades
+//	@Produce		json
+//	@Param			id		path		int		true	"Country ID"
+//	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
+//	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
+//	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
+//	@Success		200		{object}	map[string]interface{}	"Paginated list of cities for the country"
+//	@Failure		400		{object}	map[string]interface{}	"Invalid country ID or pagination parameters"
+//	@Failure		404		{object}	map[string]interface{}	"Country not found"
+//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Router			/paises/{id}/cidades [get]
 func (h *CidadeHandler) ListByPais(c *gin.Context) {
 	paisID, ok := parseID(c)
 	if !ok {
@@ -107,7 +142,20 @@ func (h *CidadeHandler) ListByPais(c *gin.Context) {
 
 // ListByEstado handles GET /estados/:id/cidades
 // Returns a paginated list of cities that belong to the given state.
-// Query params: ?page=1&limit=20&lang=pt
+//
+//	@Summary		List cities by state
+//	@Description	Returns a paginated list of cities that belong to the specified state/province. Returns 404 if the state ID does not exist.
+//	@Tags			Cidades
+//	@Produce		json
+//	@Param			id		path		int		true	"State ID"
+//	@Param			page	query		int		false	"Page number (default: 1, min: 1)"			minimum(1)
+//	@Param			limit	query		int		false	"Items per page (default: 20, max: 100)"	minimum(1)	maximum(100)
+//	@Param			lang	query		string	false	"Response language"							Enums(pt, en)	default(pt)
+//	@Success		200		{object}	map[string]interface{}	"Paginated list of cities for the state"
+//	@Failure		400		{object}	map[string]interface{}	"Invalid state ID or pagination parameters"
+//	@Failure		404		{object}	map[string]interface{}	"State not found"
+//	@Failure		500		{object}	map[string]interface{}	"Internal server error"
+//	@Router			/estados/{id}/cidades [get]
 func (h *CidadeHandler) ListByEstado(c *gin.Context) {
 	estadoID, ok := parseID(c)
 	if !ok {

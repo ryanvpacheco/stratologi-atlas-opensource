@@ -1,0 +1,571 @@
+basePath: /
+host: localhost:8080
+info:
+  contact:
+    name: Stratologi
+    url: https://github.com/stratologi/atlas
+  description: 'REST API for geographic data: countries (países), states (estados),
+    and cities (cidades). Supports Portuguese and English localisation via the `lang`
+    query parameter.'
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  title: Stratologi Atlas API
+  version: 1.0.0
+paths:
+  /buscar/cidade:
+    get:
+      description: Performs a case-insensitive partial-match search (ILIKE) on the
+        city name column. The `nome` parameter is required.
+      parameters:
+      - description: Name to search for (partial match)
+        in: query
+        name: nome
+        required: true
+        type: string
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search results
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Missing or empty 'nome' parameter
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Search cities by name
+      tags:
+      - Buscar
+  /buscar/estado:
+    get:
+      description: Performs a case-insensitive partial-match search (ILIKE) on the
+        state name column. The `nome` parameter is required.
+      parameters:
+      - description: Name to search for (partial match)
+        in: query
+        name: nome
+        required: true
+        type: string
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search results
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Missing or empty 'nome' parameter
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Search states by name
+      tags:
+      - Buscar
+  /buscar/pais:
+    get:
+      description: Performs a case-insensitive partial-match search (ILIKE) across
+        both Portuguese (`nome_pt`) and English (`nome_en`) country name columns.
+        The `nome` parameter is required.
+      parameters:
+      - description: Name to search for (partial match)
+        in: query
+        name: nome
+        required: true
+        type: string
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search results
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Missing or empty 'nome' parameter
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Search countries by name
+      tags:
+      - Buscar
+  /cidades:
+    get:
+      description: Returns a paginated list of all cities, joined with their state
+        and localised country names. Use `lang=en` to receive country names in English.
+      parameters:
+      - description: 'Page number (default: 1, min: 1)'
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: 'Items per page (default: 20, max: 100)'
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated list of cities
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid pagination parameters
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List cities
+      tags:
+      - Cidades
+  /cidades/{id}:
+    get:
+      description: Returns a single city record identified by its numeric ID, joined
+        with the state and localised country name.
+      parameters:
+      - description: City ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: City record
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: City not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get city by ID
+      tags:
+      - Cidades
+  /estados:
+    get:
+      description: Returns a paginated list of all states/provinces, joined with their
+        localised country name. Use `lang=en` to receive country names in English.
+      parameters:
+      - description: 'Page number (default: 1, min: 1)'
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: 'Items per page (default: 20, max: 100)'
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated list of states
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid pagination parameters
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List states
+      tags:
+      - Estados
+  /estados/{id}:
+    get:
+      description: Returns a single state/province record identified by its numeric
+        ID, joined with the localised country name.
+      parameters:
+      - description: State ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: State record
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: State not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get state by ID
+      tags:
+      - Estados
+  /estados/{id}/cidades:
+    get:
+      description: Returns a paginated list of cities that belong to the specified
+        state/province. Returns 404 if the state ID does not exist.
+      parameters:
+      - description: State ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 'Page number (default: 1, min: 1)'
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: 'Items per page (default: 20, max: 100)'
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated list of cities for the state
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid state ID or pagination parameters
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: State not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List cities by state
+      tags:
+      - Cidades
+  /health:
+    get:
+      description: Returns the operational status of the API and its PostgreSQL database
+        connection. Use this endpoint for liveness and readiness probes.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: API and database are healthy
+          schema:
+            additionalProperties: true
+            type: object
+        "503":
+          description: Database is unreachable
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Health check
+      tags:
+      - Health
+  /paises:
+    get:
+      description: Returns a paginated list of all countries ordered by Portuguese
+        name. Use `lang=en` to receive localised names in English.
+      parameters:
+      - description: 'Page number (default: 1, min: 1)'
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: 'Items per page (default: 20, max: 100)'
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated list of countries
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid pagination parameters
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List countries
+      tags:
+      - Países
+  /paises/{id}:
+    get:
+      description: Returns a single country record identified by its numeric ID. Use
+        `lang=en` to receive the localised English name in the `nome` field.
+      parameters:
+      - description: Country ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Country record
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Country not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get country by ID
+      tags:
+      - Países
+  /paises/{id}/cidades:
+    get:
+      description: Returns a paginated list of cities that belong to the specified
+        country. Returns 404 if the country ID does not exist.
+      parameters:
+      - description: Country ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 'Page number (default: 1, min: 1)'
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: 'Items per page (default: 20, max: 100)'
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - default: pt
+        description: Response language
+        enum:
+        - pt
+        - en
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated list of cities for the country
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid country ID or pagination parameters
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Country not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List cities by country
+      tags:
+      - Cidades
+  /paises/{id}/estados:
+    get:
+      description: Returns all states/provinces that belong to the specified country.
+        Returns 404 if the country ID does not exist. This endpoint returns the full
+        list without pagination.
+      parameters:
+      - description: Country ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of states for the country
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid country ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Country not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List states by country
+      tags:
+      - Estados
+schemes:
+- http
+- https
+swagger: "2.0"

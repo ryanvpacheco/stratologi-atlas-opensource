@@ -1,4 +1,19 @@
 // Package main is the entry point for the Stratologi Atlas API server.
+//
+// @title           Stratologi Atlas API
+// @version         1.0.0
+// @description     REST API for geographic data: countries (países), states (estados), and cities (cidades). Supports Portuguese and English localisation via the `lang` query parameter.
+//
+// @contact.name    Stratologi
+// @contact.url     https://github.com/stratologi/atlas
+//
+// @license.name    MIT
+// @license.url     https://opensource.org/licenses/MIT
+//
+// @host            localhost:8080
+// @BasePath        /
+//
+// @schemes         http https
 package main
 
 import (
@@ -19,6 +34,8 @@ import (
 	"github.com/stratologi/atlas/internal/handlers"
 	"github.com/stratologi/atlas/internal/repository"
 	"github.com/stratologi/atlas/internal/router"
+
+	_ "github.com/stratologi/atlas/docs"
 )
 
 func main() {

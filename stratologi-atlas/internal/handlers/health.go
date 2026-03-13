@@ -22,13 +22,13 @@ func NewHealthHandler(db *pgxpool.Pool) *HealthHandler {
 // Check responds with the current health status of the service and its database dependency.
 // Returns 200 when healthy, 503 when the database is unreachable.
 //
-// Response 200:
-//
-//	{ "status": "ok", "database": "ok", "timestamp": "..." }
-//
-// Response 503:
-//
-//	{ "status": "degraded", "database": "unreachable", "timestamp": "..." }
+//	@Summary		Health check
+//	@Description	Returns the operational status of the API and its PostgreSQL database connection. Use this endpoint for liveness and readiness probes.
+//	@Tags			Health
+//	@Produce		json
+//	@Success		200	{object}	map[string]interface{}	"API and database are healthy"
+//	@Failure		503	{object}	map[string]interface{}	"Database is unreachable"
+//	@Router			/health [get]
 func (h *HealthHandler) Check(c *gin.Context) {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)
 	defer cancel()
