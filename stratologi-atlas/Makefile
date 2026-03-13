@@ -7,7 +7,7 @@ BUILD_DIR  := ./bin
 MAIN       := ./cmd/api/main.go
 MODULE     := github.com/stratologi/atlas
 
-.PHONY: all run build clean migrate tidy vet lint test help
+.PHONY: all run build clean migrate tidy vet lint test import import-br help
 
 # Default target
 all: build
@@ -45,6 +45,25 @@ vet:
 ## test: Run all tests
 test:
 	go test ./... -v -race
+
+## import: Run the GeoNames importer (set file=, country=, dry-run=true, verbose=true as needed)
+import:
+	@echo "Running GeoNames importer..."
+	go run ./cmd/importer/main.go \
+		$(if $(file),--file $(file)) \
+		$(if $(country),--country $(country)) \
+		$(if $(min-cities),--min-cities $(min-cities)) \
+		$(if $(filter true,$(dry-run)),--dry-run) \
+		$(if $(filter true,$(verbose)),--verbose)
+
+## import-br: Run the Brazil OSM importer (bairros, logradouros, CEPs)
+import-br:
+	@echo "Running Brazil OSM importer..."
+	go run ./cmd/br-importer/main.go \
+		$(if $(pbf),--pbf $(pbf)) \
+		$(if $(filter true,$(skip-bairros)),--skip-bairros) \
+		$(if $(filter true,$(skip-logradouros)),--skip-logradouros) \
+		$(if $(filter true,$(skip-ceps)),--skip-ceps)
 
 ## clean: Remove compiled binaries
 clean:

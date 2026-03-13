@@ -12,11 +12,14 @@ import (
 
 // Dependencies groups all handler instances required to build the router.
 type Dependencies struct {
-	Health  *handlers.HealthHandler
-	Pais    *handlers.PaisHandler
-	Estado  *handlers.EstadoHandler
-	Cidade  *handlers.CidadeHandler
-	Buscar  *handlers.BuscarHandler
+	Health      *handlers.HealthHandler
+	Pais        *handlers.PaisHandler
+	Estado      *handlers.EstadoHandler
+	Cidade      *handlers.CidadeHandler
+	Buscar      *handlers.BuscarHandler
+	Bairro      *handlers.BairroHandler
+	Logradouro  *handlers.LogradouroHandler
+	CEP         *handlers.CEPHandler
 }
 
 // New creates and configures a Gin engine with all routes registered.
@@ -72,11 +75,32 @@ func New(deps Dependencies) *gin.Engine {
 	// ── Cities ──────────────────────────────────────────────────────────────
 	r.GET("/cities", deps.Cidade.List)
 	r.GET("/cities/:id", deps.Cidade.GetByID)
+	r.GET("/cities/:id/neighborhoods", deps.Bairro.ListByCidade)
+	r.GET("/cities/:id/streets", deps.Logradouro.ListByCidade)
+	r.GET("/cities/:id/postal-codes", deps.CEP.ListByCidade)
+
+	// ── Neighborhoods ────────────────────────────────────────────────────────
+	r.GET("/neighborhoods", deps.Bairro.List)
+	r.GET("/neighborhoods/:id", deps.Bairro.GetByID)
+	r.GET("/neighborhoods/:id/streets", deps.Logradouro.ListByBairro)
+	r.GET("/neighborhoods/:id/postal-codes", deps.CEP.ListByBairro)
+
+	// ── Streets ──────────────────────────────────────────────────────────────
+	r.GET("/streets", deps.Logradouro.List)
+	r.GET("/streets/:id", deps.Logradouro.GetByID)
+
+	// ── Postal Codes ─────────────────────────────────────────────────────────
+	r.GET("/postal-codes/:cep", deps.CEP.GetByCEP)
+
+	// ── States (extended) ────────────────────────────────────────────────────
+	r.GET("/states/:id/neighborhoods", deps.Bairro.ListByEstado)
 
 	// ── Search ──────────────────────────────────────────────────────────────
 	r.GET("/search/country", deps.Buscar.Pais)
 	r.GET("/search/state", deps.Buscar.Estado)
 	r.GET("/search/city", deps.Buscar.Cidade)
+	r.GET("/search/neighborhood", deps.Bairro.Search)
+	r.GET("/search/street", deps.Logradouro.Search)
 
 	// ── Swagger UI ──────────────────────────────────────────────────────────
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))

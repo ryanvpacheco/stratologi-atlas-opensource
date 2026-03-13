@@ -1370,5 +1370,12 @@
     "nome_en": "Holy See",
     "iso2": "VA",
     "status_onu": "Observador da ONU"
+  },
+  {
+    "numero": 197,
+    "nome_pt": "Kuwait",
+    "nome_en": "Kuwait",
+    "iso2": "KW",
+    "status_onu": "Membro"
   }
 ]

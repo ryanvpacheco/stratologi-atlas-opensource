@@ -327,7 +327,7 @@ timeline
 ### Pré-requisitos
 
 - [Go 1.22+](https://go.dev/dl/)
-- Conta gratuita no [Neon](https://neon.tech) ou PostgreSQL local
+- PostgreSQL 16+ (local ou qualquer provedor cloud)
 - `psql` CLI
 - `make` (opcional)
 

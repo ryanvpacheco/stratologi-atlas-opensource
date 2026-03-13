@@ -62,17 +62,23 @@ func main() {
 	log.Println("INFO: database connection pool established")
 
 	// Wire repositories.
-	paisRepo := repository.NewPaisRepository(pool)
-	estadoRepo := repository.NewEstadoRepository(pool)
-	cidadeRepo := repository.NewCidadeRepository(pool)
+	paisRepo        := repository.NewPaisRepository(pool)
+	estadoRepo      := repository.NewEstadoRepository(pool)
+	cidadeRepo      := repository.NewCidadeRepository(pool)
+	bairroRepo      := repository.NewBairroRepository(pool)
+	logradouroRepo  := repository.NewLogradouroRepository(pool)
+	cepRepo         := repository.NewCEPRepository(pool)
 
 	// Wire handlers.
 	deps := router.Dependencies{
-		Health: handlers.NewHealthHandler(pool),
-		Pais:   handlers.NewPaisHandler(paisRepo),
-		Estado: handlers.NewEstadoHandler(estadoRepo, paisRepo),
-		Cidade: handlers.NewCidadeHandler(cidadeRepo, paisRepo, estadoRepo),
-		Buscar: handlers.NewBuscarHandler(paisRepo, estadoRepo, cidadeRepo),
+		Health:     handlers.NewHealthHandler(pool),
+		Pais:       handlers.NewPaisHandler(paisRepo),
+		Estado:     handlers.NewEstadoHandler(estadoRepo, paisRepo),
+		Cidade:     handlers.NewCidadeHandler(cidadeRepo, paisRepo, estadoRepo),
+		Buscar:     handlers.NewBuscarHandler(paisRepo, estadoRepo, cidadeRepo),
+		Bairro:     handlers.NewBairroHandler(bairroRepo, cidadeRepo, estadoRepo),
+		Logradouro: handlers.NewLogradouroHandler(logradouroRepo, bairroRepo, cidadeRepo),
+		CEP:        handlers.NewCEPHandler(cepRepo, bairroRepo, cidadeRepo),
 	}
 
 	// Build router.

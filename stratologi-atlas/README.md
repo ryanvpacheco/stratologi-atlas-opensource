@@ -1,150 +1,164 @@
 # Stratologi Atlas
 
-> REST API de dados geográficos mundiais — países, estados e cidades.
-> Construída em Go com Gin e PostgreSQL serverless (Neon).
+> Free and open-source REST API for worldwide geographic data — countries, states, cities, neighborhoods, streets, and postal codes.
+
+[![CI](https://github.com/stratologi/atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/stratologi/atlas/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![Go 1.23](https://img.shields.io/badge/Go-1.23-00ADD8.svg)](https://go.dev)
 
 ---
 
-## Visão geral
+## What is this?
 
-O Stratologi Atlas é uma API REST que centraliza dados geográficos do mundo inteiro em uma interface simples, rápida e padronizada. O objetivo é cobrir os **195 países reconhecidos pela ONU**, com seus respectivos estados/províncias e cidades.
+Stratologi Atlas is a community-driven geographic data API. Anyone can use it, deploy it, and contribute data for any country. The goal is to be the most complete free geographic API with support for multiple languages (PT/EN) and deep hierarchy — from country down to postal code.
 
-### Status atual
+**Current coverage:**
 
-| Recurso | Cobertura |
+| Resource | Count |
 |---|---|
-| Países | 20 / 195 |
-| Estados/Províncias | 27 (apenas Brasil) |
-| Cidades | 10 (apenas Brasil) |
-
-O progresso de cada país é rastreado via [GitHub Project](https://github.com/ryanvpacheco/API-PAISES-CIDADES-ESTADOS-RUAS/projects).
-
----
-
-## Stack
-
-| Componente | Tecnologia |
-|---|---|
-| Linguagem | Go 1.22+ |
-| Framework HTTP | Gin v1.10 |
-| Driver de banco | pgx v5 (sem ORM) |
-| Banco de dados | PostgreSQL 17 / Neon serverless |
-| Variáveis de ambiente | godotenv |
+| Countries | 195 (all UN-recognized) |
+| States / Provinces | 3,553 |
+| Cities | 4,935,680 |
+| Neighborhoods (BR) | coming soon |
+| Streets (BR) | coming soon |
+| Postal codes (BR) | coming soon |
 
 ---
 
-## Como rodar localmente
+## Quick start
 
-### Pré-requisitos
+### Requirements
 
-- [Go 1.22+](https://go.dev/dl/)
-- PostgreSQL ou conta gratuita no [Neon](https://neon.tech)
-- `psql` CLI
-- `make` (opcional)
+- [Go 1.23+](https://go.dev/dl/)
+- PostgreSQL 16+
+- `make` (optional)
 
-### 1. Clone o repositório
+### 1. Clone
 
 ```bash
-git clone https://github.com/ryanvpacheco/API-PAISES-CIDADES-ESTADOS-RUAS.git stratologi-atlas
-cd stratologi-atlas
+git clone https://github.com/stratologi/atlas.git
+cd atlas/stratologi-atlas
 ```
 
-### 2. Configure as variáveis de ambiente
+### 2. Configure environment
 
 ```bash
 cp .env.example .env
+# Edit .env with your database credentials
 ```
 
-Edite o `.env`:
-
-```env
-DATABASE_URL=postgresql://user:password@host/database?sslmode=require
-PORT=8080
-GIN_MODE=debug
-DB_MAX_CONNECTIONS=10
-DB_MIN_CONNECTIONS=2
-```
-
-### 3. Instale as dependências
-
-```bash
-go mod tidy
-```
-
-### 4. Aplique o schema no banco
+### 3. Apply schema and seed
 
 ```bash
 make migrate
-# ou diretamente:
-psql "$DATABASE_URL" -f schema.sql
 ```
 
-### 5. Inicie o servidor
+### 4. Import world data (countries, states, cities)
+
+```bash
+# Download GeoNames allCountries.txt (~1.5GB) from geonames.org
+make import
+```
+
+### 5. (Optional) Import Brazil data — neighborhoods, streets, CEPs
+
+```bash
+# Download brazil-latest.osm.pbf from geofabrik.de
+make import-br
+```
+
+### 6. Start the server
 
 ```bash
 make run
-# ou:
-go run cmd/api/main.go
 ```
 
-API disponível em `http://localhost:8080`.
+API available at `http://localhost:8080` · Swagger UI at `http://localhost:8080/swagger/index.html`
 
 ---
 
-## Endpoints
+## API Endpoints
 
-### Informações
-
-```
-GET /           Informações e versão da API
-GET /health     Status da API e conexão com o banco
-```
-
-### Países
+### Base
 
 ```
-GET /paises                     Lista todos os países
-GET /paises/:id                 País por ID
-GET /paises/:id/estados         Estados/províncias do país
-GET /paises/:id/cidades         Cidades do país
+GET /           API metadata and endpoint list
+GET /health     API and database health check
 ```
 
-### Estados
+### Countries
 
 ```
-GET /estados                    Lista todos os estados
-GET /estados/:id                Estado por ID
-GET /estados/:id/cidades        Cidades do estado
+GET /countries                   List all countries (paginated)
+GET /countries/:id               Get country by ID
+GET /countries/:id/states        List states of a country
+GET /countries/:id/cities        List cities of a country
 ```
 
-### Cidades
+### States
 
 ```
-GET /cidades                    Lista todas as cidades
-GET /cidades/:id                Cidade por ID
+GET /states                      List all states (paginated)
+GET /states/:id                  Get state by ID
+GET /states/:id/cities           List cities of a state
+GET /states/:id/neighborhoods    List neighborhoods of a state (BR)
 ```
 
-### Busca
+### Cities
 
 ```
-GET /buscar/pais?nome=          Busca país por nome
-GET /buscar/estado?nome=        Busca estado por nome
-GET /buscar/cidade?nome=        Busca cidade por nome
+GET /cities                      List all cities (paginated)
+GET /cities/:id                  Get city by ID
+GET /cities/:id/neighborhoods    List neighborhoods of a city (BR)
+GET /cities/:id/streets          List streets of a city (BR)
+GET /cities/:id/postal-codes     List postal codes of a city (BR)
 ```
 
-### Parâmetros globais
+### Neighborhoods (Brazil)
 
-| Parâmetro | Valores | Padrão | Descrição |
+```
+GET /neighborhoods               List all neighborhoods (paginated)
+GET /neighborhoods/:id           Get neighborhood by ID
+GET /neighborhoods/:id/streets   List streets of a neighborhood
+GET /neighborhoods/:id/postal-codes  List postal codes of a neighborhood
+```
+
+### Streets (Brazil)
+
+```
+GET /streets                     List all streets (paginated)
+GET /streets/:id                 Get street by ID
+```
+
+### Postal Codes (Brazil)
+
+```
+GET /postal-codes/:cep           Get full address by CEP (e.g. 01310100 or 01310-100)
+```
+
+### Search
+
+```
+GET /search/country?name=        Search country by name
+GET /search/state?name=          Search state by name
+GET /search/city?name=           Search city by name
+GET /search/neighborhood?name=   Search neighborhood by name (BR)
+GET /search/street?name=         Search street by name (BR)
+```
+
+### Query parameters
+
+| Parameter | Values | Default | Description |
 |---|---|---|---|
-| `lang` | `pt`, `en` | `pt` | Idioma do nome dos países |
-| `page` | inteiro >= 1 | `1` | Página |
-| `limit` | 1–100 | `20` | Itens por página |
+| `lang` | `pt`, `en` | `pt` | Language for country names |
+| `page` | integer >= 1 | `1` | Page number |
+| `limit` | 1–100 | `20` | Items per page |
 
 ---
 
-## Formato de resposta
+## Response format
 
-### Lista paginada
+### Paginated list
 
 ```json
 {
@@ -159,19 +173,17 @@ GET /buscar/cidade?nome=        Busca cidade por nome
 }
 ```
 
-### Item único
+### Single item
 
 ```json
 {
   "success": true,
   "data": {
-    "id": 10,
-    "nome": "Brasil",
+    "id": 32,
     "nome_pt": "Brasil",
     "nome_en": "Brazil",
     "codigo_iso2": "BR",
     "codigo_iso3": "BRA",
-    "codigo_telefone": "+55",
     "capital": "Brasília",
     "continente": "América",
     "moeda": "Real (BRL)",
@@ -180,88 +192,28 @@ GET /buscar/cidade?nome=        Busca cidade por nome
 }
 ```
 
-### Erro
+### Postal code lookup
+
+```json
+{
+  "success": true,
+  "data": {
+    "cep": "01310100",
+    "logradouro": "Avenida Paulista",
+    "bairro": "Bela Vista",
+    "cidade": "São Paulo",
+    "estado": "SP"
+  }
+}
+```
+
+### Error
 
 ```json
 {
   "success": false,
-  "error": "country not found"
+  "error": "city not found"
 }
-```
-
----
-
-## Códigos HTTP
-
-| Código | Situação |
-|---|---|
-| `200` | Sucesso |
-| `400` | Parâmetro inválido |
-| `404` | Recurso não encontrado |
-| `405` | Método HTTP não permitido |
-| `500` | Erro interno |
-| `503` | Banco inacessível |
-
----
-
-## Exemplos
-
-```bash
-# Listar países (português)
-curl http://localhost:8080/paises
-
-# Listar países (inglês, página 2)
-curl "http://localhost:8080/paises?lang=en&page=2&limit=10"
-
-# Buscar país
-curl "http://localhost:8080/buscar/pais?nome=bras"
-
-# Estados do Brasil
-curl http://localhost:8080/paises/10/estados
-
-# Cidades de São Paulo
-curl "http://localhost:8080/estados/1/cidades?page=1&limit=50"
-
-# Health check
-curl http://localhost:8080/health
-```
-
----
-
-## Estrutura do projeto
-
-```
-stratologi-atlas/
-├── cmd/
-│   └── api/
-│       └── main.go              Ponto de entrada e graceful shutdown
-├── internal/
-│   ├── config/
-│   │   └── config.go            Variáveis de ambiente
-│   ├── database/
-│   │   └── database.go          Pool de conexão pgx para Neon
-│   ├── handlers/
-│   │   ├── response.go          Helpers JSON, paginação, parsing
-│   │   ├── health.go            GET /health
-│   │   ├── paises.go            Handlers de países
-│   │   ├── estados.go           Handlers de estados
-│   │   ├── cidades.go           Handlers de cidades
-│   │   └── buscar.go            Handlers de busca
-│   ├── models/
-│   │   ├── pais.go
-│   │   ├── estado.go
-│   │   └── cidade.go
-│   ├── repository/
-│   │   ├── pais_repository.go
-│   │   ├── estado_repository.go
-│   │   └── cidade_repository.go
-│   └── router/
-│       └── router.go            Rotas e middlewares
-├── scripts/                     Scripts Python para coleta de dados
-├── .env.example
-├── go.mod
-├── Makefile
-└── schema.sql                   DDL PostgreSQL + seed inicial
 ```
 
 ---
@@ -269,16 +221,60 @@ stratologi-atlas/
 ## Makefile
 
 ```bash
-make run       # Roda em modo desenvolvimento
-make build     # Compila o binário em ./bin/
-make migrate   # Aplica o schema.sql no banco
-make tidy      # go mod tidy
-make vet       # go vet ./...
-make test      # go test ./...
+make run          # Start in development mode
+make build        # Compile binary to ./bin/
+make migrate      # Apply schema.sql to the database
+make import       # Run GeoNames world importer
+make import-br    # Run Brazil OSM importer (neighborhoods, streets, CEPs)
+make tidy         # go mod tidy
+make vet          # go vet ./...
+make test         # go test ./...
 ```
 
 ---
 
-## Empresa
+## Project structure
 
-Desenvolvido por **[Stratologi](https://github.com/ryanvpacheco)** — plataforma de dados e ferramentas para desenvolvedores.
+```
+stratologi-atlas/
+├── cmd/
+│   ├── api/                     API server entry point
+│   ├── importer/                GeoNames world data importer
+│   └── br-importer/             Brazil OSM data importer
+├── internal/
+│   ├── config/                  Environment variables
+│   ├── database/                pgx connection pool
+│   ├── handlers/                Gin HTTP handlers
+│   ├── models/                  Data structs + Swagger types
+│   ├── repository/              Database queries (no ORM)
+│   ├── router/                  Routes and middlewares
+│   ├── importer/                GeoNames import pipeline
+│   └── brimporter/              Brazil OSM import pipeline
+├── contributions/               Community data contributions per country
+│   └── BR/                      Brazil data
+├── scripts/                     Data scripts and country list
+├── schema.sql                   PostgreSQL DDL
+├── .env.example                 Environment template
+├── Makefile
+└── go.mod
+```
+
+---
+
+## Contributing
+
+This project is community-driven. You can contribute:
+
+- **Data** — add or fix geographic data for any country (no coding required)
+- **Code** — new features, bug fixes, new country importers
+- **Docs** — improve documentation
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for details.
+
+Each country has its own folder under `contributions/`. To add data for a country, just create `contributions/XX/data.json` and open a Pull Request.
+
+---
+
+## License
+
+[MIT](../LICENSE) — free to use, modify, and distribute.

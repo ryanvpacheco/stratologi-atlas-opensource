@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS estados (
     id          SERIAL PRIMARY KEY,
     pais_id     INT NOT NULL REFERENCES paises(id) ON DELETE CASCADE,
     nome        VARCHAR(100) NOT NULL,
+    nome_en     VARCHAR(100),
     codigo      VARCHAR(10),
     created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -52,7 +53,7 @@ CREATE TABLE IF NOT EXISTS cidades (
     id          SERIAL PRIMARY KEY,
     estado_id   INT NOT NULL REFERENCES estados(id) ON DELETE CASCADE,
     pais_id     INT NOT NULL REFERENCES paises(id)  ON DELETE CASCADE,
-    nome        VARCHAR(100) NOT NULL,
+    nome        VARCHAR(200) NOT NULL,
     populacao   INT,
     latitude    DECIMAL(10, 8),
     longitude   DECIMAL(11, 8),
@@ -63,6 +64,61 @@ CREATE TABLE IF NOT EXISTS cidades (
 CREATE INDEX IF NOT EXISTS idx_cidades_estado_id ON cidades (estado_id);
 CREATE INDEX IF NOT EXISTS idx_cidades_pais_id   ON cidades (pais_id);
 CREATE INDEX IF NOT EXISTS idx_cidades_nome      ON cidades (nome);
+
+
+CREATE TABLE IF NOT EXISTS bairros (
+    id          SERIAL PRIMARY KEY,
+    cidade_id   INT NOT NULL REFERENCES cidades(id) ON DELETE CASCADE,
+    estado_id   INT NOT NULL REFERENCES estados(id) ON DELETE CASCADE,
+    pais_id     INT NOT NULL REFERENCES paises(id)  ON DELETE CASCADE,
+    nome        VARCHAR(200) NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_bairros_cidade_id ON bairros (cidade_id);
+CREATE INDEX IF NOT EXISTS idx_bairros_estado_id ON bairros (estado_id);
+CREATE INDEX IF NOT EXISTS idx_bairros_pais_id   ON bairros (pais_id);
+CREATE INDEX IF NOT EXISTS idx_bairros_nome      ON bairros (nome);
+
+
+CREATE TABLE IF NOT EXISTS logradouros (
+    id          SERIAL PRIMARY KEY,
+    bairro_id   INT REFERENCES bairros(id) ON DELETE SET NULL,
+    cidade_id   INT NOT NULL REFERENCES cidades(id) ON DELETE CASCADE,
+    estado_id   INT NOT NULL REFERENCES estados(id) ON DELETE CASCADE,
+    pais_id     INT NOT NULL REFERENCES paises(id)  ON DELETE CASCADE,
+    tipo        VARCHAR(50),
+    nome        VARCHAR(300) NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_logradouros_bairro_id  ON logradouros (bairro_id);
+CREATE INDEX IF NOT EXISTS idx_logradouros_cidade_id  ON logradouros (cidade_id);
+CREATE INDEX IF NOT EXISTS idx_logradouros_estado_id  ON logradouros (estado_id);
+CREATE INDEX IF NOT EXISTS idx_logradouros_nome       ON logradouros (nome);
+
+
+CREATE TABLE IF NOT EXISTS ceps (
+    id              SERIAL PRIMARY KEY,
+    cep             CHAR(8)      NOT NULL UNIQUE,
+    logradouro_id   INT REFERENCES logradouros(id) ON DELETE SET NULL,
+    bairro_id       INT REFERENCES bairros(id)     ON DELETE SET NULL,
+    cidade_id       INT NOT NULL REFERENCES cidades(id)  ON DELETE CASCADE,
+    estado_id       INT NOT NULL REFERENCES estados(id)  ON DELETE CASCADE,
+    pais_id         INT NOT NULL REFERENCES paises(id)   ON DELETE CASCADE,
+    nome_logradouro VARCHAR(300),
+    nome_bairro     VARCHAR(200),
+    complemento     VARCHAR(100),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ceps_cep        ON ceps (cep);
+CREATE INDEX IF NOT EXISTS idx_ceps_cidade_id  ON ceps (cidade_id);
+CREATE INDEX IF NOT EXISTS idx_ceps_estado_id  ON ceps (estado_id);
+CREATE INDEX IF NOT EXISTS idx_ceps_bairro_id  ON ceps (bairro_id);
 
 -- ---------------------------------------------------------------------------
 -- Trigger: auto-update updated_at on row modification
@@ -99,6 +155,30 @@ BEGIN
     ) THEN
         CREATE TRIGGER trg_cidades_updated_at
             BEFORE UPDATE ON cidades
+            FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_trigger WHERE tgname = 'trg_bairros_updated_at'
+    ) THEN
+        CREATE TRIGGER trg_bairros_updated_at
+            BEFORE UPDATE ON bairros
+            FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_trigger WHERE tgname = 'trg_logradouros_updated_at'
+    ) THEN
+        CREATE TRIGGER trg_logradouros_updated_at
+            BEFORE UPDATE ON logradouros
+            FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_trigger WHERE tgname = 'trg_ceps_updated_at'
+    ) THEN
+        CREATE TRIGGER trg_ceps_updated_at
+            BEFORE UPDATE ON ceps
             FOR EACH ROW EXECUTE FUNCTION set_updated_at();
     END IF;
 END;

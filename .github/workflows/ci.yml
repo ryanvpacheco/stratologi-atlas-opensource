@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build & Vet
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('stratologi-atlas/go.sum') }}
+          restore-keys: ${{ runner.os }}-go-
+
+      - name: Download dependencies
+        working-directory: stratologi-atlas
+        run: go mod download
+
+      - name: Build
+        working-directory: stratologi-atlas
+        run: go build ./...
+
+      - name: Vet
+        working-directory: stratologi-atlas
+        run: go vet ./...
+
+  validate-contributions:
+    name: Validate Contributions
+    runs-on: ubuntu-latest
+    if: contains(github.event.pull_request.title, '[')
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for credentials
+        run: |
+          if grep -r "password\|secret\|token\|npg_\|neon\.tech" contributions/ 2>/dev/null; then
+            echo "ERROR: Possible credentials found in contributions/"
+            exit 1
+          fi
+          echo "No credentials found."
+
+      - name: Validate JSON files
+        run: |
+          find contributions/ -name "*.json" | while read f; do
+            python3 -m json.tool "$f" > /dev/null && echo "OK: $f" || (echo "INVALID JSON: $f" && exit 1)
+          done

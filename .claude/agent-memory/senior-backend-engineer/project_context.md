@@ -57,10 +57,20 @@ Swagger tags também renomeadas: Countries, States, Cities, Search (antes Paíse
 - CORS aberto (API pública, read-only)
 - Headers de segurança: X-Content-Type-Options, X-Frame-Options, X-XSS-Protection
 
+**GeoNames Import Pipeline (adicionado 2026-03-13):**
+- Arquivo fonte: `/home/ryan-rubeus/Documentos/stratologi-atlas/allCountries.txt` (1.7 GB, ~13.4 M linhas, TSV)
+- Metadados de países: `scripts/paises_lista.json` (196 países com nome_pt, nome_en, iso2)
+- Novos pacotes: `internal/importer/{geonames,validator,loader,github}.go`
+- Novo comando: `cmd/importer/main.go`
+- Makefile target: `make import file=../allCountries.txt [country=BR] [dry-run=true] [verbose=true]`
+- Integração GitHub Project #13 (ryanvpacheco) para marcar países como Done após importação
+- Constantes GitHub Project: ID=`PVT_kwHOBiHac84BRp0w`, StatusFieldID=`PVTSSF_lAHOBiHac84BRp0wzg_azyI`, DoneOptionID=`98236657`
+- Build verificado: `go build ./cmd/importer/` e `go vet` sem erros
+
 **Estado atual (2026-03-13):**
 - Todos os arquivos Go criados e completos — sem TODOs
-- go.sum ainda não gerado (Go não está instalado no sistema)
-- Próximo passo: instalar Go, rodar `go mod tidy`, depois `make migrate` e `make run`
+- Pipeline de importação GeoNames completa e compilando
+- Próximo passo após importação: confirmar dados via API endpoints
 
 **Why:** Refatoração do PHP para corrigir SQL injection, falta de paginação, sem headers de segurança e arquitetura God Object.
 **How to apply:** Qualquer nova feature deve seguir a estrutura handler -> repository, nunca SQL nos handlers.

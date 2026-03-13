@@ -143,3 +143,54 @@ type CidadeSearchResponse struct {
 	// Array of matching city records.
 	Data []Cidade `json:"data"`
 }
+
+// ---------------------------------------------------------------------------
+// Bairro (Neighborhood) response envelopes
+// ---------------------------------------------------------------------------
+
+// BairroItemResponse wraps a single Bairro in the standard success envelope.
+type BairroItemResponse struct {
+	Success bool   `json:"success" example:"true"`
+	Data    Bairro `json:"data"`
+}
+
+// BairroListResponse wraps a slice of Bairro with pagination metadata.
+type BairroListResponse struct {
+	Success    bool           `json:"success" example:"true"`
+	Data       []Bairro       `json:"data"`
+	Pagination PaginationMeta `json:"pagination"`
+}
+
+// ---------------------------------------------------------------------------
+// Logradouro (Street) response envelopes
+// ---------------------------------------------------------------------------
+
+// LogradouroItemResponse wraps a single Logradouro in the standard success envelope.
+type LogradouroItemResponse struct {
+	Success bool       `json:"success" example:"true"`
+	Data    Logradouro `json:"data"`
+}
+
+// LogradouroListResponse wraps a slice of Logradouro with pagination metadata.
+type LogradouroListResponse struct {
+	Success    bool           `json:"success" example:"true"`
+	Data       []Logradouro   `json:"data"`
+	Pagination PaginationMeta `json:"pagination"`
+}
+
+// ---------------------------------------------------------------------------
+// CEP (Postal Code) response envelopes
+// ---------------------------------------------------------------------------
+
+// CEPItemResponse wraps a single CEP in the standard success envelope.
+type CEPItemResponse struct {
+	Success bool `json:"success" example:"true"`
+	Data    CEP  `json:"data"`
+}
+
+// CEPListResponse wraps a slice of CEP with pagination metadata.
+type CEPListResponse struct {
+	Success    bool           `json:"success" example:"true"`
+	Data       []CEP          `json:"data"`
+	Pagination PaginationMeta `json:"pagination"`
+}
