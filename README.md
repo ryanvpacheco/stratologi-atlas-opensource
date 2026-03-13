@@ -99,23 +99,23 @@ Ciclo completo de `GET /paises?page=2&limit=10&lang=en`.
 
 ```mermaid
 flowchart TD
-  A([Cliente envia GET /paises]) --> B[Gin Router roteia\npara PaisHandler.List]
-  B --> C{parsePagination\nparseLang válidos?}
+  A([Cliente envia GET /paises]) --> B[Gin Router roteia para PaisHandler.List]
+  B --> C{parsePagination e parseLang válidos?}
 
-  C -- "param inválido" --> E400([400 Bad Request\n{success:false, error:...}])
+  C -- param inválido --> E400([400 Bad Request])
 
-  C -- ok --> D[Handler chama\nPaisRepository.ListAll\noffset · limit · ctx]
+  C -- ok --> D[Handler chama PaisRepository.ListAll]
 
-  D --> F[(pgxpool.Query\nSELECT ... LIMIT $1 OFFSET $2\nSELECT COUNT FROM paises)]
+  D --> F[(pgxpool.Query SELECT com LIMIT e OFFSET)]
 
-  F -- "pgx.ErrNoRows" --> G404([404 Not Found\n{success:false, error:...}])
-  F -- "erro de conexão" --> G500([500 Internal Server Error\n{success:false, error:...}])
+  F -- pgx.ErrNoRows --> G404([404 Not Found])
+  F -- erro de conexão --> G500([500 Internal Server Error])
 
-  F -- rows OK --> H[scanPaises\npreenche models.Pais]
+  F -- rows OK --> H[scanPaises - preenche models.Pais]
 
-  H --> I[buildPagination\npage · limit · total · total_pages]
+  H --> I[buildPagination - page, limit, total, total_pages]
 
-  I --> J([200 OK\n{success:true, data, pagination}])
+  I --> J([200 OK - JSON paginado])
 
   style E400 fill:#e63946,color:#fff,stroke:#c1121f
   style G404 fill:#e63946,color:#fff,stroke:#c1121f
@@ -142,24 +142,24 @@ flowchart TD
 
 ```mermaid
 graph TD
-  subgraph "Ponto de entrada"
-    MAIN["cmd/api/main.go\n────────────────\ncarrega .env · instancia config · pool · repos · handlers\ninicia http.Server · graceful shutdown 10s"]
+  subgraph entrada["Ponto de entrada"]
+    MAIN["cmd/api/main.go"]
   end
 
-  subgraph "internal/config"
-    CFG["config.go\nlê DATABASE_URL · PORT · GIN_MODE · MAX_DB_CONNS"]
+  subgraph config["internal/config"]
+    CFG["config.go"]
   end
 
-  subgraph "internal/database"
-    DB["database.go\npgxpool · MaxConns · MinConns\nMaxConnLifetime 30min · MaxConnIdleTime 5min"]
+  subgraph database["internal/database"]
+    DB["database.go - pgxpool"]
   end
 
-  subgraph "internal/router"
-    RT["router.go\ngin.New + middlewares\nCORS · SecurityHeaders · Recovery\nregistra rotas · NoRoute / NoMethod JSON"]
+  subgraph router["internal/router"]
+    RT["router.go - rotas e middlewares"]
   end
 
-  subgraph "internal/handlers"
-    RP["response.go — helpers\nparsePagination · parseID · parseLang · nameField"]
+  subgraph handlers["internal/handlers"]
+    RP["response.go - helpers"]
     HP["paises.go"]
     HE["estados.go"]
     HC["cidades.go"]
@@ -167,13 +167,13 @@ graph TD
     HH["health.go"]
   end
 
-  subgraph "internal/repository"
-    RPR["pais_repository.go\nListAll · GetByID · SearchByName"]
-    RER["estado_repository.go\nListAll · GetByID · ListByPais · SearchByName"]
-    RCR["cidade_repository.go\nListAll · GetByID · ListByPais · ListByEstado · SearchByName"]
+  subgraph repository["internal/repository"]
+    RPR["pais_repository.go"]
+    RER["estado_repository.go"]
+    RCR["cidade_repository.go"]
   end
 
-  subgraph "internal/models"
+  subgraph models["internal/models"]
     MP["pais.go"]
     ME["estado.go"]
     MC["cidade.go"]
