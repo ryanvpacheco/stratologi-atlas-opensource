@@ -4,8 +4,13 @@
 .env.*
 !.env.example
 
+# Claude Code — may contain personal data, allowed commands, API keys
+.claude/
+
 # Binaries
 bin/
+stratologi-atlas/api
+stratologi-atlas/importer
 *.exe
 *.out
 
@@ -31,7 +36,3 @@ Thumbs.db
 
 # Logs
 *.log
-
-# Claude Code internal settings (contains allowed commands history)
-.claude/settings.json
-.claude/settings.local.json
