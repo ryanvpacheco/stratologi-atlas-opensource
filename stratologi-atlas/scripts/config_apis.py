@@ -5,7 +5,7 @@ Configurações de APIs para coleta de dados de países
 
 # ==================== CREDENCIAIS ====================
 # Registre-se gratuitamente em: https://www.geonames.org/login
-GEONAMES_USERNAME = "apiconsultaenderec"  # Username configurado
+GEONAMES_USERNAME = "your_geonames_username"  # Username configurado
 
 # ==================== ENDPOINTS ====================
 GEONAMES_BASE_URL = "http://api.geonames.org"
