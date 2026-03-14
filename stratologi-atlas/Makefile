@@ -65,6 +65,18 @@ import-br:
 		$(if $(filter true,$(skip-logradouros)),--skip-logradouros) \
 		$(if $(filter true,$(skip-ceps)),--skip-ceps)
 
+## docker-up: Build and start API + PostgreSQL via Docker Compose
+docker-up:
+	docker compose up --build
+
+## docker-down: Stop and remove containers
+docker-down:
+	docker compose down
+
+## docker-reset: Stop containers and remove all data volumes
+docker-reset:
+	docker compose down -v
+
 ## clean: Remove compiled binaries
 clean:
 	@rm -rf $(BUILD_DIR)

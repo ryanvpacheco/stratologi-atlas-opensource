@@ -1,0 +1,46 @@
+# =============================================================================
+# Stratologi Atlas — Docker Compose
+# Usage: docker compose up
+# =============================================================================
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB:-stratologi_atlas}
+      POSTGRES_USER:     ${POSTGRES_USER:-atlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-atlas123}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-atlas}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-atlas}:${POSTGRES_PASSWORD:-atlas123}@db:5432/${POSTGRES_DB:-stratologi_atlas}?sslmode=disable
+      DB_HOST:      db
+      DB_PORT:      5432
+      DB_USER:      ${POSTGRES_USER:-atlas}
+      PORT:         ${PORT:-8080}
+      GIN_MODE:     ${GIN_MODE:-release}
+      DB_MAX_CONNECTIONS: ${DB_MAX_CONNECTIONS:-10}
+      DB_MIN_CONNECTIONS: ${DB_MIN_CONNECTIONS:-2}
+      # Optional: mount local allCountries.txt to skip download
+      GEONAMES_FILE: ${GEONAMES_FILE:-/data/allCountries.txt}
+    volumes:
+      - geonames_data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  geonames_data:
