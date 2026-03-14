@@ -36,3 +36,5 @@ Thumbs.db
 
 # Logs
 *.log
+stratologi-atlas/docker/init.sql.gz
+stratologi-atlas/docker/*.sql

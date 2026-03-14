@@ -17,29 +17,21 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
     -ldflags="-s -w" \
     -o /app/bin/api ./cmd/api/main.go
 
-RUN CGO_ENABLED=0 GOOS=linux go build \
-    -ldflags="-s -w" \
-    -o /app/bin/importer ./cmd/importer/main.go
-
 # Stage 2: Minimal runtime image
 FROM alpine:3.20
 
 RUN apk add --no-cache \
     ca-certificates \
-    curl \
     postgresql-client \
-    wget
+    gzip
 
 WORKDIR /app
 
-# Copy binaries
-COPY --from=builder /app/bin/api       ./api
-COPY --from=builder /app/bin/importer  ./importer
+# Copy binary
+COPY --from=builder /app/bin/api ./api
 
-# Copy schema and scripts
-COPY schema.sql          ./schema.sql
-COPY scripts/paises_lista.json ./scripts/paises_lista.json
-COPY .env.example        ./.env.example
+# Copy database snapshot (195 countries, 3.5k states, 4.9M cities)
+COPY docker/init.sql.gz /docker/init.sql.gz
 
 # Copy entrypoint
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
