@@ -1,0 +1,32 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Binaries
+importer
+atlas
+*.exe
+
+# Docker data
+docker/init.sql.gz
+docker/data/
+
+# OSM / import files
+*.pbf
+*.osm
+*.lua
+
+# Scripts de migração temporários
+scripts/migrate_osm_spatial.sql
+scripts/migrate_logradouros_spatial.sql
+
+# Go
+*.test
+*.out
+vendor/
+
+# IDE
+.vscode/
+.idea/
+*.swp

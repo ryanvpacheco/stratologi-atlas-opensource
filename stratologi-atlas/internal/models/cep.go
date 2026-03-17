@@ -32,4 +32,8 @@ type CEP struct {
 	CreatedAt time.Time `json:"created_at" example:"2024-01-01T00:00:00Z"`
 	// Record last-update timestamp (RFC 3339).
 	UpdatedAt time.Time `json:"updated_at" example:"2024-01-01T00:00:00Z"`
+	// Timestamp of last ViaCEP sync (nil if never synced).
+	ViaCEPSyncedAt *time.Time `json:"viacep_synced_at,omitempty"`
+	// Source of the data (viacep, osm).
+	Source *string `json:"source,omitempty"`
 }

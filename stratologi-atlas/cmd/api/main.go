@@ -34,6 +34,7 @@ import (
 	"github.com/stratologi/atlas/internal/handlers"
 	"github.com/stratologi/atlas/internal/repository"
 	"github.com/stratologi/atlas/internal/router"
+	"github.com/stratologi/atlas/internal/services"
 
 	_ "github.com/stratologi/atlas/docs"
 )
@@ -78,7 +79,7 @@ func main() {
 		Buscar:     handlers.NewBuscarHandler(paisRepo, estadoRepo, cidadeRepo),
 		Bairro:     handlers.NewBairroHandler(bairroRepo, cidadeRepo, estadoRepo),
 		Logradouro: handlers.NewLogradouroHandler(logradouroRepo, bairroRepo, cidadeRepo),
-		CEP:        handlers.NewCEPHandler(cepRepo, bairroRepo, cidadeRepo),
+		CEP:        handlers.NewCEPHandler(cepRepo, bairroRepo, cidadeRepo, services.NewViaCEPService()),
 	}
 
 	// Build router.

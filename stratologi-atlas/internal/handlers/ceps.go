@@ -2,11 +2,13 @@ package handlers
 
 import (
 	"errors"
+	"log"
 	"net/http"
 	"regexp"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stratologi/atlas/internal/repository"
+	"github.com/stratologi/atlas/internal/services"
 )
 
 var reCEP = regexp.MustCompile(`^\d{8}$`)
@@ -16,6 +18,7 @@ type CEPHandler struct {
 	cepRepo    *repository.CEPRepository
 	bairroRepo *repository.BairroRepository
 	cidadeRepo *repository.CidadeRepository
+	viaCEP     *services.ViaCEPService
 }
 
 // NewCEPHandler creates a new CEPHandler.
@@ -23,11 +26,13 @@ func NewCEPHandler(
 	cepRepo *repository.CEPRepository,
 	bairroRepo *repository.BairroRepository,
 	cidadeRepo *repository.CidadeRepository,
+	viaCEP *services.ViaCEPService,
 ) *CEPHandler {
 	return &CEPHandler{
 		cepRepo:    cepRepo,
 		bairroRepo: bairroRepo,
 		cidadeRepo: cidadeRepo,
+		viaCEP:     viaCEP,
 	}
 }
 
@@ -58,10 +63,35 @@ func (h *CEPHandler) GetByCEP(c *gin.Context) {
 	}
 
 	cep, err := h.cepRepo.GetByCEP(c.Request.Context(), raw)
-	if errors.Is(err, repository.ErrNotFound) {
-		respondError(c, http.StatusNotFound, "postal code not found")
-		return
+
+	// Se não encontrou ou está desatualizado, consulta o ViaCEP
+	needsSync := errors.Is(err, repository.ErrNotFound) || (err == nil && h.cepRepo.IsStale(cep))
+	if needsSync {
+		viaCEPData, fetchErr := h.viaCEP.Fetch(c.Request.Context(), raw)
+		if fetchErr != nil {
+			log.Printf("viacep fetch error for %s: %v", raw, fetchErr)
+		} else if viaCEPData == nil {
+			// ViaCEP não encontrou o CEP
+			respondError(c, http.StatusNotFound, "postal code not found")
+			return
+		} else {
+			cep, err = h.cepRepo.UpsertFromViaCEP(
+				c.Request.Context(),
+				viaCEPData.CEP,
+				viaCEPData.Logradouro,
+				viaCEPData.Bairro,
+				viaCEPData.Complemento,
+				viaCEPData.Localidade,
+				viaCEPData.UF,
+			)
+			if err != nil {
+				log.Printf("viacep upsert error for %s: %v", raw, err)
+				respondError(c, http.StatusInternalServerError, "failed to save postal code")
+				return
+			}
+		}
 	}
+
 	if err != nil {
 		respondError(c, http.StatusInternalServerError, "failed to retrieve postal code")
 		return

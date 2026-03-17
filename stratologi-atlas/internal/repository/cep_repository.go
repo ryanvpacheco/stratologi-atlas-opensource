@@ -4,11 +4,14 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stratologi/atlas/internal/models"
 )
+
+const cepTTL = 30 * 24 * time.Hour
 
 // CEPRepository handles all database operations for the ceps table.
 type CEPRepository struct {
@@ -24,7 +27,7 @@ const cepColumns = `
 	cp.id, cp.cep, cp.logradouro_id, cp.bairro_id, cp.cidade_id, cp.estado_id, cp.pais_id,
 	cp.nome_logradouro, cp.nome_bairro, cp.complemento,
 	c.nome AS cidade_nome, e.codigo AS estado_codigo,
-	cp.created_at, cp.updated_at
+	cp.created_at, cp.updated_at, cp.viacep_synced_at, cp.source
 `
 
 const cepJoins = `
@@ -98,6 +101,93 @@ func (r *CEPRepository) ListByBairroID(ctx context.Context, bairroID, offset, li
 	return ceps, total, err
 }
 
+// IsStale returns true if the CEP was never synced or the TTL has expired.
+func (r *CEPRepository) IsStale(c *models.CEP) bool {
+	if c.ViaCEPSyncedAt == nil {
+		return true
+	}
+	return time.Since(*c.ViaCEPSyncedAt) > cepTTL
+}
+
+// UpsertFromViaCEP inserts or updates a CEP record with data from ViaCEP,
+// resolving cidade, estado and bairro IDs from existing tables.
+func (r *CEPRepository) UpsertFromViaCEP(ctx context.Context, cep, logradouro, bairro, complemento, cidade, uf string) (*models.CEP, error) {
+	var cidadeID, estadoID, paisID int
+	var bairroID *int
+
+	err := r.db.QueryRow(ctx, `
+		SELECT c.id, c.estado_id, e.pais_id
+		FROM cidades c
+		JOIN estados e ON c.estado_id = e.id
+		JOIN paises p ON e.pais_id = p.id
+		WHERE LOWER(c.nome) = LOWER($1)
+		  AND e.codigo = $2
+		  AND p.codigo_iso2 = 'BR'
+		LIMIT 1
+	`, cidade, uf).Scan(&cidadeID, &estadoID, &paisID)
+	if err != nil {
+		return nil, fmt.Errorf("cep upsert: cidade não encontrada (%s/%s): %w", cidade, uf, err)
+	}
+
+	if bairro != "" {
+		var bid int
+		err := r.db.QueryRow(ctx, `
+			SELECT id FROM bairros
+			WHERE LOWER(nome) = LOWER($1) AND cidade_id = $2
+			LIMIT 1
+		`, bairro, cidadeID).Scan(&bid)
+		if err == nil {
+			bairroID = &bid
+		} else {
+			// Cria o bairro automaticamente se não existir
+			err = r.db.QueryRow(ctx, `
+				INSERT INTO bairros (nome, cidade_id, estado_id, pais_id)
+				VALUES ($1, $2, $3, $4)
+				ON CONFLICT ON CONSTRAINT uq_bairros_nome_cidade_id DO UPDATE SET nome = EXCLUDED.nome
+				RETURNING id
+			`, bairro, cidadeID, estadoID, paisID).Scan(&bid)
+			if err == nil {
+				bairroID = &bid
+			}
+		}
+	}
+
+	now := time.Now()
+	var nomeLog *string
+	if logradouro != "" {
+		nomeLog = &logradouro
+	}
+	var nomeBairro *string
+	if bairro != "" {
+		nomeBairro = &bairro
+	}
+	var comp *string
+	if complemento != "" {
+		comp = &complemento
+	}
+
+	_, err = r.db.Exec(ctx, `
+		INSERT INTO ceps (cep, bairro_id, cidade_id, estado_id, pais_id, nome_logradouro, nome_bairro, complemento, source, viacep_synced_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'viacep', $9)
+		ON CONFLICT (cep) DO UPDATE SET
+			bairro_id        = EXCLUDED.bairro_id,
+			cidade_id        = EXCLUDED.cidade_id,
+			estado_id        = EXCLUDED.estado_id,
+			pais_id          = EXCLUDED.pais_id,
+			nome_logradouro  = EXCLUDED.nome_logradouro,
+			nome_bairro      = EXCLUDED.nome_bairro,
+			complemento      = EXCLUDED.complemento,
+			source           = 'viacep',
+			viacep_synced_at = EXCLUDED.viacep_synced_at,
+			updated_at       = now()
+	`, cep, bairroID, cidadeID, estadoID, paisID, nomeLog, nomeBairro, comp, now)
+	if err != nil {
+		return nil, fmt.Errorf("cep upsert: %w", err)
+	}
+
+	return r.GetByCEP(ctx, cep)
+}
+
 // --- private scan helpers ---
 
 func scanCEP(row pgx.Row) (*models.CEP, error) {
@@ -106,7 +196,7 @@ func scanCEP(row pgx.Row) (*models.CEP, error) {
 		&c.ID, &c.CEP, &c.LogradouroID, &c.BairroID, &c.CidadeID, &c.EstadoID, &c.PaisID,
 		&c.NomeLogradouro, &c.NomeBairro, &c.Complemento,
 		&c.CidadeNome, &c.EstadoCodigo,
-		&c.CreatedAt, &c.UpdatedAt,
+		&c.CreatedAt, &c.UpdatedAt, &c.ViaCEPSyncedAt, &c.Source,
 	)
 	return c, err
 }

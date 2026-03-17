@@ -3,18 +3,25 @@ package importer
 import (
 	"encoding/json"
 	"fmt"
+	"os"
 	"os/exec"
 )
 
-// GitHub Project constants for Stratologi Atlas import tracking.
-// Override these via environment variables when running in your own fork.
-const (
-	ghProjectID      = "PVT_kwHOBiHac84BRp0w"
-	ghStatusFieldID  = "PVTSSF_lAHOBiHac84BRp0wzg_azyI"
-	ghDoneOptionID   = "98236657"
-	ghProjectNumber  = "13"
-	ghProjectOwner   = "stratologi"
-)
+// GitHub Project configuration — set these environment variables in your fork:
+//
+//	GH_PROJECT_ID         — GitHub Project node ID
+//	GH_STATUS_FIELD_ID    — Status field ID
+//	GH_DONE_OPTION_ID     — "Done" option ID
+//	GH_PROJECT_NUMBER     — Project number
+//	GH_PROJECT_OWNER      — GitHub org/user that owns the project
+func ghConfig() (projectID, statusFieldID, doneOptionID, projectNumber, projectOwner string) {
+	projectID = os.Getenv("GH_PROJECT_ID")
+	statusFieldID = os.Getenv("GH_STATUS_FIELD_ID")
+	doneOptionID = os.Getenv("GH_DONE_OPTION_ID")
+	projectNumber = os.Getenv("GH_PROJECT_NUMBER")
+	projectOwner = os.Getenv("GH_PROJECT_OWNER")
+	return
+}
 
 // ProjectItem represents a single item in the GitHub Project board.
 type ProjectItem struct {
@@ -41,8 +48,9 @@ type ghItem struct {
 // ListTodoItems returns all project items whose status is "Todo".
 // It shells out to `gh project item-list` and parses the JSON output.
 func ListTodoItems() ([]ProjectItem, error) {
-	cmd := exec.Command("gh", "project", "item-list", ghProjectNumber,
-		"--owner", ghProjectOwner,
+	_, _, _, projectNumber, projectOwner := ghConfig()
+	cmd := exec.Command("gh", "project", "item-list", projectNumber,
+		"--owner", projectOwner,
 		"--format", "json",
 		"--limit", "200",
 	)
@@ -72,11 +80,12 @@ func ListTodoItems() ([]ProjectItem, error) {
 
 // MarkDone sets the status of a project item to "Done" via `gh project item-edit`.
 func MarkDone(itemID string) error {
+	projectID, statusFieldID, doneOptionID, _, _ := ghConfig()
 	cmd := exec.Command("gh", "project", "item-edit",
-		"--project-id", ghProjectID,
+		"--project-id", projectID,
 		"--id", itemID,
-		"--field-id", ghStatusFieldID,
-		"--single-select-option-id", ghDoneOptionID,
+		"--field-id", statusFieldID,
+		"--single-select-option-id", doneOptionID,
 	)
 
 	if out, err := cmd.CombinedOutput(); err != nil {
